@@ -1,0 +1,245 @@
+/* PITCH - room 3: the screening room. Step three of the method: motion.
+ * The frames go into the projector and the picture moves (reveal two), the
+ * lights come up, and the end card follows.
+ *
+ * The engine cannot play video, so the screen is an object with one picture
+ * for each of eight stills from the clip, shown in turn. The clip itself is
+ * on the page under the game. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "actors.sch"
+#include "inventory.sch"
+#include "pack.sch"
+
+// The film has palette slots of its own (tools/layout.py), so the room can be
+// dimmed around it: the room is slots 16 to 79, the assistant 224 to 255.
+#define ROOM_LAST_SLOT 79
+// how long each still is held, in sixtieths of a second
+#define STILL_TICKS 9
+
+room Screening {
+
+    image = "graphics/rooms/screening.bmp";
+    zplane = { "graphics/rooms/screening_mask1.bmp" };
+    boxd = "graphics/rooms/screening.box";
+    trans = 0;
+
+    // Reveal two: the picture fills the view.
+    object bigscreen {
+        x = 0;
+        y = 0;
+        w = 320;
+        h = 144;
+        states = {
+            { 0, 0, "graphics/screening/big1.bmp" },
+            { 0, 0, "graphics/screening/big2.bmp" },
+            { 0, 0, "graphics/screening/big3.bmp" },
+            { 0, 0, "graphics/screening/big4.bmp" },
+            { 0, 0, "graphics/screening/big5.bmp" },
+            { 0, 0, "graphics/screening/big6.bmp" },
+            { 0, 0, "graphics/screening/big7.bmp" },
+            { 0, 0, "graphics/screening/big8.bmp" }
+        };
+    }
+
+    object doorW {
+        x = 8;
+        y = 32;
+        w = 40;
+        h = 80;
+        name = "story department";
+        class = { NoHands };
+        dir = WEST;
+        hs_x = 22;
+        hs_y = 84;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Back to the story department.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            fromRoom = 3;
+            ResRoom::throughDoor(30, 116, Story);
+            return;
+        }
+    }
+
+    object screen {
+        x = 64;
+        y = 16;
+        w = 128;
+        h = 72;
+        name = "screen";
+        dir = NORTH;
+        hs_x = 64;
+        hs_y = 100;
+        states = {
+            { 0, 0, "graphics/screening/screen1.bmp" },
+            { 0, 0, "graphics/screening/screen2.bmp" },
+            { 0, 0, "graphics/screening/screen3.bmp" },
+            { 0, 0, "graphics/screening/screen4.bmp" },
+            { 0, 0, "graphics/screening/screen5.bmp" },
+            { 0, 0, "graphics/screening/screen6.bmp" },
+            { 0, 0, "graphics/screening/screen7.bmp" },
+            { 0, 0, "graphics/screening/screen8.bmp" }
+        };
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A blank screen. The boss will be sitting in front of it at nine.");
+            return;
+        case UsedWith:
+            egoSay("That goes in the projector, not on the screen.");
+            return;
+        }
+    }
+
+    object seats {
+        x = 72;
+        y = 96;
+        w = 112;
+        h = 16;
+        name = "seats";
+        dir = NORTH;
+        hs_x = 56;
+        hs_y = 24;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The front row. The middle seat is the boss's.");
+            return;
+        }
+    }
+
+    local script lights(int from, int to, int by) {
+        int i;
+        for(i = from ; i != to ; i += by) {
+            setRoomRGBIntensity(i, i, i, 16, ROOM_LAST_SLOT);
+            setRoomRGBIntensity(i, i, i, 224, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(to, to, to, 16, ROOM_LAST_SLOT);
+        setRoomRGBIntensity(to, to, to, 224, 255);
+    }
+
+    // The show: lights down, the screen comes alive, the picture fills the
+    // view, lights up, and the end card.
+    local script show() {
+        int n;
+        cutscene(1) {
+            try {
+                egoSay("Frames in the gate. Lights down.");
+                waitForMessage();
+                setObjectOwner(Inventory::frames, 0);
+                startSound(ResRoom::clickSnd);
+                lights(255, 75, -15);
+                do breakScript() while(isScriptRunning(lights));
+                // on the screen across the room
+                for(n = 0 ; n < 16 ; n++) {
+                    setObjectState(screen, 1 + (n & 7));
+                    delay(STILL_TICKS);
+                }
+                walkActorTo(VAR_EGO, 128, 124);
+                egoSay(PACK_LOOK_SCREEN);
+                for(n = 0 ; n < 24 ; n++) {
+                    setObjectState(screen, 1 + (n & 7));
+                    delay(STILL_TICKS);
+                }
+                waitForMessage();
+                // reveal two
+                putActorAt(VAR_EGO, 0, 0, 0);
+                for(n = 0 ; n < 40 ; n++) {
+                    setObjectState(bigscreen, 1 + (n & 7));
+                    delay(STILL_TICKS);
+                }
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        shown = 1;
+        ResRoom::step(6);
+        if(gTest) dbgPrint("TEST reveal two");
+        // lights up
+        setObjectState(bigscreen, 0);
+        setObjectState(screen, 0);
+        putActorAt(VAR_EGO, 128, 124, Screening);
+        animateActor(VAR_EGO, FACE_SOUTH);
+        ResRoom::overhead();
+        lights(75, 255, 15);
+        do breakScript() while(isScriptRunning(lights));
+        cutscene(1) {
+            try {
+                egoSay("Characters, then frames, then motion.");
+                waitForMessage();
+                egoSay("And it isn't even one o'clock.");
+                waitForMessage();
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        ResRoom::goRoom(EndCard);
+    }
+
+    object projector {
+        x = 232;
+        y = 56;
+        w = 40;
+        h = 56;
+        name = "projector";
+        dir = EAST;
+        hs_x = -8;
+        hs_y = 64;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The projector. Warm, and empty.");
+            return;
+        case UsedWith:
+            if(objB == Inventory::frames) {
+                show();
+                return;
+            }
+            if(objB == Inventory::sheet) {
+                egoSay("One still picture of one person. The projector wants frames.");
+                return;
+            }
+            egoSay("That won't go through the gate.");
+            return;
+        case Use:
+        case Open:
+        case Push:
+        case Pull:
+            egoSay("It has nothing to show. It needs frames.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        dbgPrint("TEST screening room");
+        unless(gotFrames) {
+            doSentence(WalkTo, doorW, 0, 0);
+            return;
+        }
+        doSentence(Use, Inventory::frames, 0, projector);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::playAmbience(0);
+        setObjectClass(bigscreen, [ 0x80 + ClassUntouchable ]);
+        setObjectState(bigscreen, 0);
+        setObjectState(screen, 0);
+        putActorAt(VAR_EGO, 30, 116, Screening);
+        ResRoom::enterPlace();
+        walkActorTo(VAR_EGO, 64, 126);
+    }
+}

@@ -1,0 +1,20 @@
+*.roobj
+*.cost
+*_anim.sch
+*.char
+brij.000
+brij.001
+brij.sou
+tentacle.000
+tentacle.001
+tentacle.sou
+monster.sou
+preview_*.png
+*.soun
+debug_*.png
+
+# The browser edition ships the built game.
+!web/data/games/brij/tentacle.000
+!web/data/games/brij/tentacle.001
+__pycache__/
+web/

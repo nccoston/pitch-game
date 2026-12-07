@@ -1,0 +1,446 @@
+{
+"WAR-001": {
+"file": "wardrobe.scc",
+"text": "mannequin"
+},
+"WAR-002": {
+"file": "wardrobe.scc",
+"text": "The wardrobe mannequin. They pin their notes to it."
+},
+"WAR-003": {
+"file": "wardrobe.scc",
+"text": "Wardrobe would have my job."
+},
+"WAR-004": {
+"file": "wardrobe.scc",
+"text": "costume sketch"
+},
+"WAR-005": {
+"file": "wardrobe.scc",
+"text": "A costume sketch for the new picture. No face on it yet."
+},
+"WAR-006": {
+"file": "wardrobe.scc",
+"text": "The costume sketch. That's what they wear."
+},
+"WAR-007": {
+"file": "wardrobe.scc",
+"text": "costume rack"
+},
+"WAR-008": {
+"file": "wardrobe.scc",
+"text": "Costumes for pictures that have already been made."
+},
+"WAR-009": {
+"file": "wardrobe.scc",
+"text": "None of these is the one I need."
+},
+"WAR-010": {
+"file": "wardrobe.scc",
+"text": "mirror"
+},
+"WAR-011": {
+"file": "wardrobe.scc",
+"text": "A junior assistant with until nine in the morning."
+},
+"WAR-012": {
+"file": "wardrobe.scc",
+"text": "publicity photo"
+},
+"WAR-013": {
+"file": "wardrobe.scc",
+"text": "A publicity photo, tucked into the mirror frame."
+},
+"WAR-014": {
+"file": "wardrobe.scc",
+"text": "The publicity photo. That's who they are."
+},
+"WAR-015": {
+"file": "wardrobe.scc",
+"text": "ball of wool"
+},
+"WAR-016": {
+"file": "wardrobe.scc",
+"text": "A ball of red wool."
+},
+"WAR-017": {
+"file": "wardrobe.scc",
+"text": "Nobody will miss one ball of wool."
+},
+"WAR-018": {
+"file": "wardrobe.scc",
+"text": "sewing basket"
+},
+"WAR-019": {
+"file": "wardrobe.scc",
+"text": "The sewing basket. Pins and thread."
+},
+"WAR-020": {
+"file": "wardrobe.scc",
+"text": "The sewing basket. Pins, thread, and a ball of wool."
+},
+"WAR-021": {
+"file": "wardrobe.scc",
+"text": "I only need what's on top."
+},
+"WAR-022": {
+"file": "wardrobe.scc",
+"text": "story department"
+},
+"WAR-023": {
+"file": "wardrobe.scc",
+"text": "The story department is through there."
+},
+"WAR-024": {
+"file": "wardrobe.scc",
+"text": "The studio lot. Midnight, 1936."
+},
+"WAR-025": {
+"file": "wardrobe.scc",
+"text": "The boss wants to see the new picture at nine in the morning."
+},
+"WAR-026": {
+"file": "wardrobe.scc",
+"text": "There is no new picture."
+},
+"WAR-027": {
+"file": "wardrobe.scc",
+"text": "Characters first. Wardrobe is the place to start."
+},
+"STO-001": {
+"file": "story.scc",
+"text": "wardrobe"
+},
+"STO-002": {
+"file": "story.scc",
+"text": "Back to the wardrobe department."
+},
+"STO-003": {
+"file": "story.scc",
+"text": "Mrrp?"
+},
+"STO-004": {
+"file": "story.scc",
+"text": "One cat, moved. The table is clear."
+},
+"STO-005": {
+"file": "story.scc",
+"text": "studio cat"
+},
+"STO-006": {
+"file": "story.scc",
+"text": "The studio cat, asleep on the storyboard table."
+},
+"STO-007": {
+"file": "story.scc",
+"text": "Excuse me. I need the table."
+},
+"STO-008": {
+"file": "story.scc",
+"text": "..."
+},
+"STO-009": {
+"file": "story.scc",
+"text": "It has claws, and I have until nine."
+},
+"STO-010": {
+"file": "story.scc",
+"text": "The cat isn't interested in that."
+},
+"STO-011": {
+"file": "story.scc",
+"text": "With the character settled, the frames come easily."
+},
+"STO-012": {
+"file": "story.scc",
+"text": "storyboard wall"
+},
+"STO-013": {
+"file": "story.scc",
+"text": "Four empty panels again. The frames are in my pocket."
+},
+"STO-014": {
+"file": "story.scc",
+"text": "Four frames, and the same face in every one."
+},
+"STO-015": {
+"file": "story.scc",
+"text": "The storyboard wall. Four empty panels and no picture."
+},
+"STO-016": {
+"file": "story.scc",
+"text": "I can't reach the wall. The cat is asleep on the table in front of it."
+},
+"STO-017": {
+"file": "story.scc",
+"text": "Half a character. The wall needs the whole one."
+},
+"STO-018": {
+"file": "story.scc",
+"text": "That doesn't belong on the storyboard."
+},
+"STO-019": {
+"file": "story.scc",
+"text": "Four frames. Now they need to move."
+},
+"STO-020": {
+"file": "story.scc",
+"text": "I have what I need from it."
+},
+"STO-021": {
+"file": "story.scc",
+"text": "There's nothing on it to take."
+},
+"STO-022": {
+"file": "story.scc",
+"text": "table"
+},
+"STO-023": {
+"file": "story.scc",
+"text": "The storyboard table. Pencils, and some cat hair."
+},
+"STO-024": {
+"file": "story.scc",
+"text": "The storyboard table. Pencils, and one cat."
+},
+"STO-025": {
+"file": "story.scc",
+"text": "screening room"
+},
+"STO-026": {
+"file": "story.scc",
+"text": "The screening room is through there."
+},
+"SCR-001": {
+"file": "screening.scc",
+"text": "story department"
+},
+"SCR-002": {
+"file": "screening.scc",
+"text": "Back to the story department."
+},
+"SCR-003": {
+"file": "screening.scc",
+"text": "screen"
+},
+"SCR-004": {
+"file": "screening.scc",
+"text": "A blank screen. The boss will be sitting in front of it at nine."
+},
+"SCR-005": {
+"file": "screening.scc",
+"text": "That goes in the projector, not on the screen."
+},
+"SCR-006": {
+"file": "screening.scc",
+"text": "seats"
+},
+"SCR-007": {
+"file": "screening.scc",
+"text": "The front row. The middle seat is the boss's."
+},
+"SCR-008": {
+"file": "screening.scc",
+"text": "Frames in the gate. Lights down."
+},
+"SCR-009": {
+"file": "screening.scc",
+"text": "Characters, then frames, then motion."
+},
+"SCR-010": {
+"file": "screening.scc",
+"text": "And it isn't even one o'clock."
+},
+"SCR-011": {
+"file": "screening.scc",
+"text": "projector"
+},
+"SCR-012": {
+"file": "screening.scc",
+"text": "The projector. Warm, and empty."
+},
+"SCR-013": {
+"file": "screening.scc",
+"text": "One still picture of one person. The projector wants frames."
+},
+"SCR-014": {
+"file": "screening.scc",
+"text": "That won't go through the gate."
+},
+"SCR-015": {
+"file": "screening.scc",
+"text": "It has nothing to show. It needs frames."
+},
+"INV-001": {
+"file": "inventory.scc",
+"text": "What they wear, and who they are. That's a character sheet."
+},
+"INV-002": {
+"file": "inventory.scc",
+"text": "Now the story department can draw the same person twice."
+},
+"INV-003": {
+"file": "inventory.scc",
+"text": "costume sketch"
+},
+"INV-004": {
+"file": "inventory.scc",
+"text": "A costume sketch. Clothes, and no face."
+},
+"INV-005": {
+"file": "inventory.scc",
+"text": "Those two don't go together."
+},
+"INV-006": {
+"file": "inventory.scc",
+"text": "publicity photo"
+},
+"INV-007": {
+"file": "inventory.scc",
+"text": "A publicity photo. A face, and nothing to wear."
+},
+"INV-008": {
+"file": "inventory.scc",
+"text": "Those two don't go together."
+},
+"INV-009": {
+"file": "inventory.scc",
+"text": "ball of wool"
+},
+"INV-010": {
+"file": "inventory.scc",
+"text": "A ball of red wool from the sewing basket."
+},
+"INV-011": {
+"file": "inventory.scc",
+"text": "character sheet"
+},
+"INV-012": {
+"file": "inventory.scc",
+"text": "frames"
+},
+"GEN-001": {
+"file": "common.scc",
+"text": "Wardrobe pinned a costume sketch to the mannequin."
+},
+"GEN-002": {
+"file": "common.scc",
+"text": "There was a publicity photo tucked in the wardrobe mirror."
+},
+"GEN-003": {
+"file": "common.scc",
+"text": "A sketch and a face. Put together, they'd make a character."
+},
+"GEN-004": {
+"file": "common.scc",
+"text": "The cat won't move for me. There's wool in the sewing basket."
+},
+"GEN-005": {
+"file": "common.scc",
+"text": "The cat is on the storyboard table. It likes wool."
+},
+"GEN-006": {
+"file": "common.scc",
+"text": "The storyboard wall is empty. It needs a character."
+},
+"GEN-007": {
+"file": "common.scc",
+"text": "The frames are up on the storyboard wall. I should take them down."
+},
+"GEN-008": {
+"file": "common.scc",
+"text": "Frames, then motion. The projector is in the screening room."
+},
+"GEN-009": {
+"file": "common.scc",
+"text": "I don't think they'd appreciate that."
+},
+"GEN-010": {
+"file": "common.scc",
+"text": "I don't need that."
+},
+"GEN-011": {
+"file": "common.scc",
+"text": "I can't use a person."
+},
+"GEN-012": {
+"file": "common.scc",
+"text": "That wouldn't help either of us."
+},
+"GEN-013": {
+"file": "common.scc",
+"text": "That doesn't work."
+},
+"GEN-014": {
+"file": "common.scc",
+"text": "I don't know how to use that."
+},
+"GEN-015": {
+"file": "common.scc",
+"text": "I'd rather hold on to it."
+},
+"GEN-016": {
+"file": "common.scc",
+"text": "I can't give that away."
+},
+"GEN-017": {
+"file": "common.scc",
+"text": "Someone I haven't met yet."
+},
+"GEN-018": {
+"file": "common.scc",
+"text": "Nothing special about it."
+},
+"GEN-019": {
+"file": "common.scc",
+"text": "I'm not going to shove anybody."
+},
+"GEN-020": {
+"file": "common.scc",
+"text": "It won't budge."
+},
+"GEN-021": {
+"file": "common.scc",
+"text": "I'm not going to drag anybody."
+},
+"GEN-022": {
+"file": "common.scc",
+"text": "It won't move."
+},
+"GEN-023": {
+"file": "common.scc",
+"text": "People don't open."
+},
+"GEN-024": {
+"file": "common.scc",
+"text": "That doesn't open."
+},
+"GEN-025": {
+"file": "common.scc",
+"text": "It's already open."
+},
+"GEN-026": {
+"file": "common.scc",
+"text": "People don't close."
+},
+"GEN-027": {
+"file": "common.scc",
+"text": "That doesn't close."
+},
+"GEN-028": {
+"file": "common.scc",
+"text": "It's already closed."
+},
+"GEN-029": {
+"file": "common.scc",
+"text": "They don't seem to be listening."
+},
+"GEN-030": {
+"file": "common.scc",
+"text": "It doesn't answer."
+},
+"GEN-031": {
+"file": "common.scc",
+"text": "No."
+}
+}

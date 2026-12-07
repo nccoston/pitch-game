@@ -1,0 +1,246 @@
+THE PITCH GAME: every line of text in the three rooms
+
+89 lines, about 613 words. 66 are still placeholders.
+
+HOW TO EDIT
+  Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
+  One line of this file is one line of speech; don't split a line in two.
+  To cut a line, replace its words with CUT. To ask for something bigger, write a note
+  on a new line starting with ##.
+  A * before the ID marks a 'this, that, and the other' sentence (1 of them).
+  A ! before the ID marks a line too long to fit above the picture (0 of them): shorten it.
+  Plain letters only: no accents, no curly quotes, no percent signs.
+  [PLACEHOLDER] marks a stand-in line. Leave the mark or delete it; it goes when the words change.
+  Three lines about the picture itself (the character sheet, the frames, the screen) and the
+  end card are not here: they belong to each version, in pack/<name>/manifest.json.
+
+
+
+==============================================================================
+ROOM 1: the wardrobe department (characters)
+==============================================================================
+
+  -- Look at: mannequin --
+ [WAR-002] [PLACEHOLDER] ASSISTANT: The wardrobe mannequin. They pin their notes to it.
+
+  -- Pick up / Push / Pull: mannequin --
+ [WAR-003] [PLACEHOLDER] ASSISTANT: Wardrobe would have my job.
+
+  -- Look at: costume sketch --
+ [WAR-005] [PLACEHOLDER] ASSISTANT: A costume sketch for the new picture. No face on it yet.
+
+  -- Pick up / Use / Pull / Walk to: costume sketch --
+ [WAR-006] [PLACEHOLDER] ASSISTANT: The costume sketch. That's what they wear.
+
+  -- Look at: costume rack --
+ [WAR-008] [PLACEHOLDER] ASSISTANT: Costumes for pictures that have already been made.
+
+  -- Pick up: costume rack --
+ [WAR-009] [PLACEHOLDER] ASSISTANT: None of these is the one I need.
+
+  -- Look at: mirror --
+ [WAR-011] [PLACEHOLDER] ASSISTANT: A junior assistant with until nine in the morning.
+
+  -- Look at: publicity photo --
+ [WAR-013] [PLACEHOLDER] ASSISTANT: A publicity photo, tucked into the mirror frame.
+
+  -- Pick up / Use / Pull / Walk to: publicity photo --
+ [WAR-014] [PLACEHOLDER] ASSISTANT: The publicity photo. That's who they are.
+
+  -- Look at: ball of wool --
+ [WAR-016] [PLACEHOLDER] ASSISTANT: A ball of red wool.
+
+  -- Pick up / Use / Pull / Walk to: ball of wool --
+ [WAR-017] [PLACEHOLDER] ASSISTANT: Nobody will miss one ball of wool.
+
+  -- Look at: sewing basket --
+ [WAR-019] [PLACEHOLDER] ASSISTANT: The sewing basket. Pins and thread.
+*[WAR-020] [PLACEHOLDER] ASSISTANT: The sewing basket. Pins, thread, and a ball of wool.
+
+  -- Open / Pick up: sewing basket --
+ [WAR-021] [PLACEHOLDER] ASSISTANT: I only need what's on top.
+
+  -- Look at: story department --
+ [WAR-023] [PLACEHOLDER] ASSISTANT: The story department is through there.
+
+  -- arriving --
+ [WAR-024] [PLACEHOLDER] ASSISTANT: The studio lot. Midnight, 1936.
+ [WAR-025] [PLACEHOLDER] ASSISTANT: The boss wants to see the new picture at nine in the morning.
+ [WAR-026] [PLACEHOLDER] ASSISTANT: There is no new picture.
+ [WAR-027] [PLACEHOLDER] ASSISTANT: Characters first. Wardrobe is the place to start.
+
+  -- names of things you can point at --
+ [WAR-001] [PLACEHOLDER] THING: mannequin
+ [WAR-004] [PLACEHOLDER] THING: costume sketch
+ [WAR-007] [PLACEHOLDER] THING: costume rack
+ [WAR-010] [PLACEHOLDER] THING: mirror
+ [WAR-012] [PLACEHOLDER] THING: publicity photo
+ [WAR-015] [PLACEHOLDER] THING: ball of wool
+ [WAR-018] [PLACEHOLDER] THING: sewing basket
+ [WAR-022] [PLACEHOLDER] THING: story department
+
+
+==============================================================================
+ROOM 2: the story department (frames)
+==============================================================================
+
+  -- Look at: wardrobe --
+ [STO-002] [PLACEHOLDER] ASSISTANT: Back to the wardrobe department.
+
+  -- scene: catLeaves --
+ [STO-003] [PLACEHOLDER] CAT: Mrrp?
+ [STO-004] [PLACEHOLDER] ASSISTANT: One cat, moved. The table is clear.
+
+  -- Look at: studio cat --
+ [STO-006] [PLACEHOLDER] ASSISTANT: The studio cat, asleep on the storyboard table.
+
+  -- Talk to: studio cat --
+ [STO-007] [PLACEHOLDER] ASSISTANT: Excuse me. I need the table.
+ [STO-008] [PLACEHOLDER] CAT: ...
+
+  -- Pick up / Push / Pull: studio cat --
+ [STO-009] [PLACEHOLDER] ASSISTANT: It has claws, and I have until nine.
+
+  -- Give something to: studio cat --
+ [STO-010] [PLACEHOLDER] ASSISTANT: The cat isn't interested in that.
+
+  -- scene: fillWall --
+ [STO-011] [PLACEHOLDER] ASSISTANT: With the character settled, the frames come easily.
+
+  -- Look at: storyboard wall --
+ [STO-013] [PLACEHOLDER] ASSISTANT: Four empty panels again. The frames are in my pocket.
+ [STO-014] [PLACEHOLDER] ASSISTANT: Four frames, and the same face in every one.
+ [STO-015] [PLACEHOLDER] ASSISTANT: The storyboard wall. Four empty panels and no picture.
+
+  -- Use something with: storyboard wall --
+ [STO-016] [PLACEHOLDER] ASSISTANT: I can't reach the wall. The cat is asleep on the table in front of it.
+ [STO-017] [PLACEHOLDER] ASSISTANT: Half a character. The wall needs the whole one.
+ [STO-018] [PLACEHOLDER] ASSISTANT: That doesn't belong on the storyboard.
+
+  -- Pick up / Use / Walk to: storyboard wall --
+ [STO-019] [PLACEHOLDER] ASSISTANT: Four frames. Now they need to move.
+ [STO-020] [PLACEHOLDER] ASSISTANT: I have what I need from it.
+ [STO-021] [PLACEHOLDER] ASSISTANT: There's nothing on it to take.
+
+  -- Look at: table --
+ [STO-023] [PLACEHOLDER] ASSISTANT: The storyboard table. Pencils, and some cat hair.
+ [STO-024] [PLACEHOLDER] ASSISTANT: The storyboard table. Pencils, and one cat.
+
+  -- Look at: screening room --
+ [STO-026] [PLACEHOLDER] ASSISTANT: The screening room is through there.
+
+  -- names of things you can point at --
+ [STO-001] [PLACEHOLDER] THING: wardrobe
+ [STO-005] [PLACEHOLDER] THING: studio cat
+ [STO-012] [PLACEHOLDER] THING: storyboard wall
+ [STO-022] [PLACEHOLDER] THING: table
+ [STO-025] [PLACEHOLDER] THING: screening room
+
+
+==============================================================================
+ROOM 3: the screening room (motion)
+==============================================================================
+
+  -- Look at: story department --
+ [SCR-002] [PLACEHOLDER] ASSISTANT: Back to the story department.
+
+  -- Look at: screen --
+ [SCR-004] [PLACEHOLDER] ASSISTANT: A blank screen. The boss will be sitting in front of it at nine.
+
+  -- Use something with: screen --
+ [SCR-005] [PLACEHOLDER] ASSISTANT: That goes in the projector, not on the screen.
+
+  -- Look at: seats --
+ [SCR-007] [PLACEHOLDER] ASSISTANT: The front row. The middle seat is the boss's.
+
+  -- scene: show --
+ [SCR-008] [PLACEHOLDER] ASSISTANT: Frames in the gate. Lights down.
+ [SCR-009] [PLACEHOLDER] ASSISTANT: Characters, then frames, then motion.
+ [SCR-010] [PLACEHOLDER] ASSISTANT: And it isn't even one o'clock.
+
+  -- Look at: projector --
+ [SCR-012] [PLACEHOLDER] ASSISTANT: The projector. Warm, and empty.
+
+  -- Use something with: projector --
+ [SCR-013] [PLACEHOLDER] ASSISTANT: One still picture of one person. The projector wants frames.
+ [SCR-014] [PLACEHOLDER] ASSISTANT: That won't go through the gate.
+
+  -- Use / Open / Push / Pull: projector --
+ [SCR-015] [PLACEHOLDER] ASSISTANT: It has nothing to show. It needs frames.
+
+  -- names of things you can point at --
+ [SCR-001] [PLACEHOLDER] THING: story department
+ [SCR-003] [PLACEHOLDER] THING: screen
+ [SCR-006] [PLACEHOLDER] THING: seats
+ [SCR-011] [PLACEHOLDER] THING: projector
+
+
+==============================================================================
+THINGS IN THE ASSISTANT'S POCKETS
+==============================================================================
+
+  -- scene: combine --
+ [INV-001] [PLACEHOLDER] ASSISTANT: What they wear, and who they are. That's a character sheet.
+ [INV-002] [PLACEHOLDER] ASSISTANT: Now the story department can draw the same person twice.
+
+  -- Look at: costume sketch --
+ [INV-004] [PLACEHOLDER] ASSISTANT: A costume sketch. Clothes, and no face.
+
+  -- Use something with: costume sketch --
+ [INV-005] [PLACEHOLDER] ASSISTANT: Those two don't go together.
+
+  -- Look at: publicity photo --
+ [INV-007] [PLACEHOLDER] ASSISTANT: A publicity photo. A face, and nothing to wear.
+
+  -- Use something with: publicity photo --
+ [INV-008] [PLACEHOLDER] ASSISTANT: Those two don't go together.
+
+  -- Look at: ball of wool --
+ [INV-010] [PLACEHOLDER] ASSISTANT: A ball of red wool from the sewing basket.
+
+  -- names of things you can point at --
+ [INV-003] [PLACEHOLDER] THING: costume sketch
+ [INV-006] [PLACEHOLDER] THING: publicity photo
+ [INV-009] [PLACEHOLDER] THING: ball of wool
+ [INV-011] [PLACEHOLDER] THING: character sheet
+ [INV-012] [PLACEHOLDER] THING: frames
+
+
+==============================================================================
+HINTS, AND WHAT THE ASSISTANT SAYS WHEN NOTHING SPECIAL HAPPENS
+==============================================================================
+
+  -- scene: hint --
+ [GEN-001] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): Wardrobe pinned a costume sketch to the mannequin.
+ [GEN-002] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): There was a publicity photo tucked in the wardrobe mirror.
+ [GEN-003] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): A sketch and a face. Put together, they'd make a character.
+ [GEN-004] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): The cat won't move for me. There's wool in the sewing basket.
+ [GEN-005] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): The cat is on the storyboard table. It likes wool.
+ [GEN-006] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): The storyboard wall is empty. It needs a character.
+ [GEN-007] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): The frames are up on the storyboard wall. I should take them down.
+ [GEN-008] [PLACEHOLDER] HINT (the assistant, after twenty seconds stuck): Frames, then motion. The projector is in the screening room.
+
+  -- scene: defaultAction --
+ [GEN-009] ASSISTANT: I don't think they'd appreciate that.
+ [GEN-010] ASSISTANT: I don't need that.
+ [GEN-011] ASSISTANT: I can't use a person.
+ [GEN-012] ASSISTANT: That wouldn't help either of us.
+ [GEN-013] ASSISTANT: That doesn't work.
+ [GEN-014] ASSISTANT: I don't know how to use that.
+ [GEN-015] ASSISTANT: I'd rather hold on to it.
+ [GEN-016] ASSISTANT: I can't give that away.
+ [GEN-017] ASSISTANT: Someone I haven't met yet.
+ [GEN-018] ASSISTANT: Nothing special about it.
+ [GEN-019] ASSISTANT: I'm not going to shove anybody.
+ [GEN-020] ASSISTANT: It won't budge.
+ [GEN-021] ASSISTANT: I'm not going to drag anybody.
+ [GEN-022] ASSISTANT: It won't move.
+ [GEN-023] ASSISTANT: People don't open.
+ [GEN-024] ASSISTANT: That doesn't open.
+ [GEN-025] ASSISTANT: It's already open.
+ [GEN-026] ASSISTANT: People don't close.
+ [GEN-027] ASSISTANT: That doesn't close.
+ [GEN-028] ASSISTANT: It's already closed.
+ [GEN-029] ASSISTANT: They don't seem to be listening.
+ [GEN-030] ASSISTANT: It doesn't answer.
+ [GEN-031] ASSISTANT: No.

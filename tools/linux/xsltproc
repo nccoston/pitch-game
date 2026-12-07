@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+# Stand-in for xsltproc (not installable here): xsltproc STYLESHEET INPUT > out
+import sys
+from lxml import etree
+args = [a for a in sys.argv[1:] if not a.startswith("-")]
+xslt = etree.XSLT(etree.parse(args[0]))
+doc = etree.parse(args[1])
+doc.xinclude()
+sys.stdout.write(str(xslt(doc)))

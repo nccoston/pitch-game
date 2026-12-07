@@ -1,0 +1,282 @@
+/* PITCH - room 1: the wardrobe department. Step one of the method: characters.
+ * Three things to take here: the costume sketch (pinned to the mannequin),
+ * the publicity photo (tucked in the mirror frame) and a ball of wool (in the
+ * sewing basket). The sketch and the photo make the character sheet. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "actors.sch"
+#include "inventory.sch"
+
+room Wardrobe {
+
+    image = "graphics/rooms/wardrobe.bmp";
+    zplane = { "graphics/rooms/wardrobe_mask1.bmp" };
+    boxd = "graphics/rooms/wardrobe.box";
+    trans = 0;
+
+    bit beenHere;
+
+    object mannequin {
+        x = 48;
+        y = 64;
+        w = 32;
+        h = 48;
+        name = "mannequin";
+        dir = NORTH;
+        hs_x = 16;
+        hs_y = 56;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The wardrobe mannequin. They pin their notes to it.");
+            return;
+        case PickUp:
+        case Push:
+        case Pull:
+            egoSay("Wardrobe would have my job.");
+            return;
+        }
+    }
+
+    object sketch {
+        x = 56;
+        y = 40;
+        w = 16;
+        h = 24;
+        name = "costume sketch";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 80;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/wardrobe/sketch.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A costume sketch for the new picture. No face on it yet.");
+            return;
+        case PickUp:
+        case Use:
+        case Pull:
+        case WalkTo:
+            startSound(ResRoom::pickupSnd);
+            pickupObject(Inventory::sketch, Inventory);
+            setObjectClass(sketch, [ 0x80 + ClassUntouchable ]);
+            setObjectState(sketch, 0);
+            gotSketch = 1;
+            if(gotPhoto) ResRoom::step(1);
+            egoSay("The costume sketch. That's what they wear.");
+            return;
+        }
+    }
+
+    object rack {
+        x = 88;
+        y = 40;
+        w = 40;
+        h = 72;
+        name = "costume rack";
+        dir = NORTH;
+        hs_x = 20;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Costumes for pictures that have already been made.");
+            return;
+        case PickUp:
+            egoSay("None of these is the one I need.");
+            return;
+        }
+    }
+
+    object mirror {
+        x = 144;
+        y = 24;
+        w = 32;
+        h = 80;
+        name = "mirror";
+        dir = NORTH;
+        hs_x = 16;
+        hs_y = 96;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A junior assistant with until nine in the morning.");
+            return;
+        }
+    }
+
+    object photo {
+        x = 176;
+        y = 32;
+        w = 16;
+        h = 16;
+        name = "publicity photo";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 88;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/wardrobe/photo.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A publicity photo, tucked into the mirror frame.");
+            return;
+        case PickUp:
+        case Use:
+        case Pull:
+        case WalkTo:
+            startSound(ResRoom::pickupSnd);
+            pickupObject(Inventory::photo, Inventory);
+            setObjectClass(photo, [ 0x80 + ClassUntouchable ]);
+            setObjectState(photo, 0);
+            gotPhoto = 1;
+            if(gotSketch) ResRoom::step(1);
+            egoSay("The publicity photo. That's who they are.");
+            return;
+        }
+    }
+
+    object wool {
+        x = 224;
+        y = 80;
+        w = 16;
+        h = 16;
+        name = "ball of wool";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 40;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/wardrobe/wool.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A ball of red wool.");
+            return;
+        case PickUp:
+        case Use:
+        case Pull:
+        case WalkTo:
+            startSound(ResRoom::pickupSnd);
+            pickupObject(Inventory::wool, Inventory);
+            setObjectClass(wool, [ 0x80 + ClassUntouchable ]);
+            setObjectState(wool, 0);
+            gotWool = 1;
+            egoSay("Nobody will miss one ball of wool.");
+            return;
+        }
+    }
+
+    object basket {
+        x = 216;
+        y = 96;
+        w = 32;
+        h = 16;
+        name = "sewing basket";
+        class = { Low };
+        dir = NORTH;
+        hs_x = 16;
+        hs_y = 24;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(gotWool)
+                egoSay("The sewing basket. Pins and thread.");
+            else
+                egoSay("The sewing basket. Pins, thread, and a ball of wool.");
+            return;
+        case Open:
+        case PickUp:
+            egoSay("I only need what's on top.");
+            return;
+        }
+    }
+
+    object door {
+        x = 272;
+        y = 32;
+        w = 40;
+        h = 80;
+        name = "story department";
+        class = { NoHands };
+        dir = EAST;
+        hs_x = 18;
+        hs_y = 84;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The story department is through there.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            fromRoom = 1;
+            ResRoom::throughDoor(290, 116, Story);
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        if(madeSheet) return;
+        dbgPrint("TEST wardrobe");
+        doSentence(PickUp, sketch, 0, 0);
+        T_SETTLE;
+        doSentence(WalkTo, photo, 0, 0);
+        T_SETTLE;
+        doSentence(PickUp, wool, 0, 0);
+        T_SETTLE;
+        doSentence(Use, Inventory::sketch, 0, Inventory::photo);
+        T_SETTLE;
+        if(madeSheet) dbgPrint("TEST character sheet made");
+        doSentence(WalkTo, door, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::playAmbience(0);
+        if(beenHere) {
+            // coming back in from the story department
+            putActorAt(VAR_EGO, 290, 116, Wardrobe);
+            ResRoom::enterPlace();
+            walkActorTo(VAR_EGO, 256, 126);
+            return;
+        }
+        beenHere = 1;
+        putActorAt(VAR_EGO, 150, 128, Wardrobe);
+        animateActor(VAR_EGO, FACE_SOUTH);
+        ResRoom::overhead();
+        ResRoom::fadeIn();
+        unless(skipIntro) cutscene(1) {
+            try {
+                delay(40);
+                egoSay("The studio lot. Midnight, 1936.");
+                waitForMessage();
+                egoSay("The boss wants to see the new picture at nine in the morning.");
+                waitForMessage();
+                egoSay("There is no new picture.");
+                waitForMessage();
+                egoSay("Characters first. Wardrobe is the place to start.");
+                waitForMessage();
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        Verbs::showVerbs(1);
+    }
+}

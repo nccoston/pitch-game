@@ -1,0 +1,160 @@
+/* PITCH - inventory items. Each object here is the "in your pocket" version
+ * of something picked up in a room.
+ *
+ * The chain: costume sketch + publicity photo -> the character sheet;
+ * the character sheet on the storyboard wall -> the frames;
+ * the frames in the projector -> the picture moves. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "inventory.sch"
+#include "pack.sch"
+
+room Inventory {
+
+
+    // Characters: the sketch and the photo become the character sheet.
+    script combine() {
+        // (inside a cutscene so that the panel is drawn afresh afterwards:
+        // an emptied pocket is otherwise left as a dark square)
+        cutscene(2) {
+            startSound(ResRoom::pickupSnd);
+            setObjectOwner(sketch, 0);
+            setObjectOwner(photo, 0);
+            pickupObject(sheet, Inventory);
+            madeSheet = 1;
+            ResRoom::step(2);
+            egoSay("What they wear, and who they are. That's a character sheet.");
+            waitForMessage();
+            egoSay("Now the story department can draw the same person twice.");
+            waitForMessage();
+        }
+    }
+
+    object sketch {
+        name = "costume sketch";
+        class = { Paper };
+        states = {
+            { 0, 0, "graphics/inventory/sketch.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A costume sketch. Clothes, and no face.");
+            return;
+        case UsedWith:
+            if(objB == photo) {
+                combine();
+                return;
+            }
+            egoSay("Those two don't go together.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object photo {
+        name = "publicity photo";
+        class = { Paper };
+        states = {
+            { 0, 0, "graphics/inventory/photo.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A publicity photo. A face, and nothing to wear.");
+            return;
+        case UsedWith:
+            if(objB == sketch) {
+                combine();
+                return;
+            }
+            egoSay("Those two don't go together.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object wool {
+        name = "ball of wool";
+        states = {
+            { 0, 0, "graphics/inventory/wool.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A ball of red wool from the sewing basket.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object sheet {
+        name = "character sheet";
+        class = { Paper };
+        states = {
+            { 0, 0, "graphics/inventory/sheet.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay(PACK_LOOK_SHEET);
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object frames {
+        name = "frames";
+        class = { Paper };
+        states = {
+            { 0, 0, "graphics/inventory/frames.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay(PACK_LOOK_FRAMES);
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    // Not a thing: the picture an empty pocket shows.
+    object nothing {
+        name = "";
+        states = {
+            { 0, 0, "graphics/inventory/nothing.bmp" }
+        };
+        state = 1;
+    }
+}

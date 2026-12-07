@@ -1,0 +1,18 @@
+{
+  "slug": "sample",
+  "page_title": "[PLACEHOLDER] The three-room game",
+  "page_description": "[PLACEHOLDER] A three-minute point-and-click game.",
+  "picture": "A black-and-white detective picture: rain, a street lamp, a man in a hat, a woman in a doorway.",
+  "lines": {
+    "look_sheet": "[PLACEHOLDER] The detective. Hat, raincoat, and now a face.",
+    "look_frames": "[PLACEHOLDER] Rain, a street lamp, a man in a hat, a woman in a doorway.",
+    "look_screen": "[PLACEHOLDER] It moves. The rain actually falls."
+  },
+  "end_card": [
+    "Characters, then frames, then motion.",
+    "I made the art for this in Magnific, and I built the game by directing Claude Code."
+  ],
+  "prospect_line": "",
+  "signature": "- Nick Coston",
+  "clip": "clip.mp4"
+}

@@ -1,0 +1,851 @@
+/* PITCH - engine setup, input handling, sentence logic, the end card.
+ * This file is Brij and the Long Wave's common.scc with the story taken out:
+ * the input, sentence and inventory scripts are unchanged.
+ * Interface scaffolding adapted from ScummC's OpenQuest example
+ * (GPL-2.0, Alban Bedel / Gerrit Karius).
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "inventory.sch"
+#include "verbs.sch"
+#include "actors.sch"
+
+// The end card. The words on it are drawn into the picture by tools/pitch.py
+// from the content pack's manifest (pack/<name>/manifest.json), in the game's
+// own font: nothing on it is generated art.
+room EndCard {
+    image = "graphics/rooms/endcard.bmp";
+
+    local script entry() {
+        Verbs::showVerbs(0);
+        ResRoom::hideCursor();
+        ResRoom::playAmbience(0);
+        ResRoom::fadeIn();
+        if(gTest) dbgPrint("TEST end card: PASS");
+    }
+}
+
+room ResRoom {
+
+    // the GUI uses the first charset, so force its address
+    chset chset1 @ 1 = "ui.char";
+    chset chtest = "talk.char";
+    chset dialogCharset = "ui.char";
+
+    sound doorSnd = "door.soun";
+    sound pickupSnd = "pickup.soun";
+    sound clickSnd = "click.soun";
+
+    // Switch the looping music; 0 stops it.
+    script playMusic(int snd) {
+        if(snd == musicSnd) return;
+        if(musicSnd) stopSound(musicSnd);
+        musicSnd = snd;
+        if(snd) startSound(snd);
+    }
+
+    // Switch the looping background ambience; 0 stops it.
+    script playAmbience(int snd) {
+        if(snd == ambienceSnd) return;
+        if(ambienceSnd) stopSound(ambienceSnd);
+        ambienceSnd = snd;
+        if(snd) startSound(snd);
+    }
+
+    // Palette fade from black. Every room's entry script calls this first;
+    // the palette is black before the first frame is drawn.
+    script fadeIn() {
+        int i;
+        for(i = 0 ; i < 255 ; i += 24) {
+            setRoomRGBIntensity(i, i, i, 0, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(255, 255, 255, 0, 255);
+    }
+
+    // Fade to black and stay there. Wait for it with
+    //   do breakScript() while(isScriptRunning(ResRoom::blackOut));
+    script blackOut() {
+        int i;
+        if(isScriptRunning(fadeIn)) stopScript(fadeIn);
+        for(i = 231 ; i > 0 ; i -= 24) {
+            setRoomRGBIntensity(i, i, i, 0, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(0, 0, 0, 0, 255);
+    }
+
+    // Captions and speech share one text slot. captionAt() puts the next lines
+    // centred at a fixed height (for narration: actorSay(0xFF, ...)); overhead()
+    // puts speech back over the speaker's head. Call overhead() before anybody
+    // talks after a caption.
+    // Hold somebody in one of their extra animations until pose(who, 0), which
+    // stands them up again. While posed they don't get a talking picture.
+    script pose(int who, int anim) {
+        if(anim) {
+            posed[who] = 1;
+            animateActor(who, anim);
+        } else {
+            posed[who] = 0;
+            animateActor(who, ANIM_STAND);
+        }
+    }
+
+    // Brij does something quick with his hands, and the caller doesn't wait.
+    script tap(int anim, int ticks) {
+        pose(VAR_EGO, anim);
+        delay(ticks);
+        pose(VAR_EGO, 0);
+    }
+
+    // Brij puts a hand to whatever he takes, uses, opens, pushes or pulls.
+    // He has already walked up to it and turned to face it.
+    script handsOn(int vrb, int objA, int objB) {
+        int obj, anim;
+
+        unless(isAnyOf(vrb, [ PickUp, Use, Open, Close, Push, Pull, Give ])) return;
+        obj = 0;
+        if(objA <= 0xF) return;
+        if(getObjectOwner(objA) == 0xF) {
+            // something in the room: only if it does anything
+            unless(getObjectVerbEntrypoint(objA, vrb) || (vrb == PickUp && objA is Pickable)) return;
+            obj = objA;
+        } else if(objB) {
+            // something from his pockets, used on a thing or handed to a person
+            if(objB <= 0xF || getObjectOwner(objB) == 0xF) obj = objB;
+        }
+        unless(obj) return;
+        anim = BRIJ_REACH;
+        if(vrb == Push) anim = BRIJ_PUSH;
+        if(vrb == Pull) anim = BRIJ_PULL;
+        if(getObjectDir(VAR_EGO) == 3) anim = BRIJ_REACH_BACK;
+        if(obj > 0xF) {
+            if(obj is NoHands) return;
+            if(obj is Low) anim = BRIJ_CROUCH;
+        }
+        pose(VAR_EGO, anim);
+        delay(16);
+        pose(VAR_EGO, 0);
+    }
+
+    script captionAt(int y) {
+        printBegin();
+        printAt(160, y);
+        printColor(1);
+        printCenter();
+        printEnd();
+    }
+
+    script overhead() {
+        egoPrintBegin();
+        egoPrintOverhead();
+        actorPrintEnd();
+    }
+
+    // What every playable room does first: fade in, verbs on, normal input.
+    script enterPlace() {
+        overhead();
+        VAR_VERB_SCRIPT = inputHandler;
+        Verbs::showVerbs(1);
+        ResRoom::fadeIn();
+    }
+
+    int idle;
+
+    // The puzzle moved on a step. Rooms call this instead of setting gStep
+    // themselves, so that the nudge below starts counting again.
+    script step(int n) {
+        if(n > gStep) gStep = n;
+        idle = 0;
+    }
+
+    // What to do next, in one line. Said when the player looks stuck (see
+    // nudge), so nobody is stuck for more than about twenty seconds.
+    script hint(int who) {
+        switch(gStep) {
+        case 0:
+            unless(gotSketch) {
+                actorSay(who, "Wardrobe pinned a costume sketch to the mannequin.");
+                return;
+            }
+            unless(gotPhoto) {
+                actorSay(who, "There was a publicity photo tucked in the wardrobe mirror.");
+                return;
+            }
+            return;
+        case 1:
+            actorSay(who, "A sketch and a face. Put together, they'd make a character.");
+            return;
+        case 2:
+            unless(gotWool) {
+                actorSay(who, "The cat won't move for me. There's wool in the sewing basket.");
+                return;
+            }
+            actorSay(who, "The cat is on the storyboard table. It likes wool.");
+            return;
+        case 3:
+            actorSay(who, "The storyboard wall is empty. It needs a character.");
+            return;
+        case 4:
+            actorSay(who, "The frames are up on the storyboard wall. I should take them down.");
+            return;
+        case 5:
+            actorSay(who, "Frames, then motion. The projector is in the screening room.");
+            return;
+        }
+    }
+
+    // Background thread: when nothing has moved on for about twenty seconds
+    // and the player is free to act, the assistant says what to try next.
+    script nudge() {
+        while(1) {
+            delay(60);
+            if(gTest || gStep >= 6 || !cursorOn || !verbsOn || VAR_HAVE_MSG || isScriptRunning(VAR_SENTENCE_SCRIPT)) continue;
+            idle++;
+            if(idle >= 20) {
+                idle = 0;
+                overhead();
+                hint(VAR_EGO);
+            }
+        }
+    }
+
+    // Walk to a doorway and go through it.
+    script throughDoor(int x, int y, int dest) {
+        walkActorTo(VAR_EGO, x, y);
+        waitForActor(VAR_EGO);
+        startSound(doorSnd);
+        goRoom(dest);
+    }
+
+    // Fade to black, then change room. Callers should return right after.
+    script goRoom(int dest) {
+        int i;
+        for(i = 0 ; i < 0x10 ; i++) posed[i] = 0;
+        if(isScriptRunning(fadeIn)) stopScript(fadeIn);
+        for(i = 231 ; i > 0 ; i -= 24) {
+            setRoomRGBIntensity(i, i, i, 0, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(0, 0, 0, 0, 255);
+        breakScript();
+        screenEffect(0);
+        startRoom(dest);
+    }
+
+    // Background thread: digital sounds do not loop by themselves, so
+    // restart the music and ambience whenever they run out.
+    script soundWatch() {
+        while(1) {
+            if(musicSnd) unless(isSoundRunning(musicSnd)) startSound(musicSnd);
+            if(ambienceSnd) unless(isSoundRunning(ambienceSnd)) startSound(ambienceSnd);
+            breakScript();
+        }
+    }
+
+    int selVerb, altVerb;
+    int tryPick;
+
+    // Background thread: tracks the mouse, updates the sentence line and
+    // picks the right-click alternate verb.
+    script mouseWatch() {
+        int vrb, obj, target, alt, desc;
+
+        while(1) {
+            unless(cursorOn) {
+                if(altVerb) {
+                    setCurrentVerb(altVerb);
+                    setVerbOn();
+                    redrawVerb();
+                    altVerb = 0;
+                }
+                do breakScript() until(cursorOn);
+            }
+            if(isScriptRunning(VAR_SENTENCE_SCRIPT)) {
+                breakScript();
+                continue;
+            }
+
+            vrb = 0;
+            desc = 0;
+
+            // people in front of the scenery win over the scenery
+            obj = getActorAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+            if(obj == VAR_EGO)
+                obj = 0;
+            // ... except for the few small things that lie in front of somebody
+            if(obj) {
+                alt = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+                if(alt) if(alt is Front) obj = 0;
+            }
+            if(obj) {
+                if(actorObject[obj])
+                    desc = actorObject[obj];
+            } else
+                obj = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+
+            unless(obj) {
+                obj = getVerbAt(VAR_MOUSE_X, VAR_MOUSE_Y);
+                if(obj >= invSlot0 && obj <= invSlot7) {
+                    obj = findInventory(VAR_EGO, obj - invSlot0 + 1 + invOffset);
+                    if(!selVerb || selVerb == PickUp)
+                        vrb = Use;
+                    else
+                        vrb = selVerb;
+                } else
+                    obj = 0;
+            }
+            unless(vrb)
+                vrb = selVerb ? selVerb : WalkTo;
+
+            unless(desc)
+                desc = obj;
+
+            if(sntcPrepo) {
+                target = sntcObjB;
+                if(obj == sntcObjA) {
+                    obj = 0;
+                    desc = 0;
+                }
+            } else target = sntcObjA;
+
+            unless(vrb == sntcVerb && obj == target) {
+                sntcVerb = vrb;
+                if(sntcPrepo) {
+                    sntcObjB = obj;
+                    sntcObjBDesc = desc;
+                } else {
+                    sntcObjA = obj;
+                    sntcObjADesc = desc;
+                }
+                setCurrentVerb(SntcLine);
+                redrawVerb();
+            }
+
+            if(obj) {
+                if(obj is Person)
+                    alt = TalkTo;
+                else if(obj is Openable)
+                    alt = Open;
+                else
+                    alt = LookAt;
+            } else
+                alt = 0;
+
+            if(alt != altVerb) {
+                if(altVerb) {
+                    setCurrentVerb(altVerb);
+                    setVerbOn();
+                    redrawVerb();
+                }
+                if(alt) {
+                    setCurrentVerb(alt);
+                    verbDim();
+                    redrawVerb();
+                }
+                altVerb = alt;
+            }
+
+            breakScript();
+        }
+    }
+
+    script showCursor() {
+        if(cursorOn) return;
+        cursorOn();
+        userPutOn();
+        cursorOn = 1;
+    }
+
+    script hideCursor() {
+        unless(cursorOn) return;
+        cursorOff();
+        userPutOff();
+        cursorOn = 0;
+    }
+
+    script cutsceneStart(int type) {
+        hideCursor();
+        if(type > 0) {
+            breakScript();
+            Verbs::showVerbs(0);
+        }
+    }
+
+    script cutsceneEnd(int type) {
+        showCursor();
+        if(type > 1)
+            Verbs::showVerbs(1);
+    }
+
+    script resetSntc(int vrb) {
+        sntcObjA = 0;
+        sntcObjADesc = 0;
+        if(sntcPrepo) {
+            undim(sntcPrepo);
+            sntcObjB = 0;
+            sntcObjBDesc = 0;
+        }
+        selVerb = vrb;
+        setCurrentVerb(SntcLine);
+        redrawVerb();
+    }
+
+    // What happens when an object has no script for the chosen verb.
+    script defaultAction(int vrb, int objA, int objB) {
+        switch(vrb) {
+        case WalkTo:
+            return;
+
+        case PickUp:
+            if(objA is Pickable && getObjectVerbEntrypoint(objA, InventoryObject)) {
+                startObject2(objA, InventoryObject, [ InventoryObject, objA ]);
+                if(VAR_RETURN) {
+                    startSound(pickupSnd);
+                    pickupObject(VAR_RETURN, Inventory);
+                    setObjectClass(objA, [ 0x80 + ClassUntouchable ]);
+                    setObjectState(objA, 0);
+                    return;
+                }
+            }
+            if(objA is Person)
+                egoSay("I don't think they'd appreciate that.");
+            else
+                egoSay("I don't need that.");
+            break;
+
+        case Use:
+        case UsedWith:
+            if(objA is Person) {
+                egoSay("I can't use a person.");
+                break;
+            }
+            if(objB) {
+                // using something on a person is offering it to them
+                if(objB is Person) if(actorObject[objB]) if(getObjectVerbEntrypoint(actorObject[objB], GivenTo)) {
+                    startObject2(actorObject[objB], GivenTo, [ GivenTo, actorObject[objB], objA ]);
+                    break;
+                }
+                if(vrb == Use) if(getObjectVerbEntrypoint(objB, UsedWith)) {
+                    startObject2(objB, UsedWith, [ UsedWith, objB, objA ]);
+                    break;
+                }
+                if(objB is Person)
+                    egoSay("That wouldn't help either of us.");
+                else
+                    egoSay("That doesn't work.");
+            } else
+                egoSay("I don't know how to use that.");
+            break;
+
+        case Give:
+            if(objB && objB is Person) {
+                // let the person decide what they make of it
+                if(actorObject[objB]) if(getObjectVerbEntrypoint(actorObject[objB], GivenTo)) {
+                    startObject2(actorObject[objB], GivenTo, [ GivenTo, actorObject[objB], objA ]);
+                    break;
+                }
+                egoSay("I'd rather hold on to it.");
+            } else
+                egoSay("I can't give that away.");
+            break;
+
+        case LookAt:
+            if(objA is Person)
+                egoSay("Someone I haven't met yet.");
+            else
+                egoSay("Nothing special about it.");
+            break;
+
+        case Push:
+            if(objA is Person)
+                egoSay("I'm not going to shove anybody.");
+            else
+                egoSay("It won't budge.");
+            break;
+
+        case Pull:
+            if(objA is Person)
+                egoSay("I'm not going to drag anybody.");
+            else
+                egoSay("It won't move.");
+            break;
+
+        case Open:
+            if(objA is Person) {
+                egoSay("People don't open.");
+                break;
+            }
+            if(objA is !Openable) {
+                egoSay("That doesn't open.");
+                break;
+            }
+            if(getObjectState(objA)) {
+                egoSay("It's already open.");
+                break;
+            }
+            setObjectState(objA, 1);
+            if(getObjectVerbEntrypoint(objA, SetBoxes))
+                startObject2(objA, SetBoxes, [ vrb, objA ]);
+            break;
+
+        case Close:
+            if(objA is Person) {
+                egoSay("People don't close.");
+                break;
+            }
+            if(objA is !Openable) {
+                egoSay("That doesn't close.");
+                break;
+            }
+            unless(getObjectState(objA)) {
+                egoSay("It's already closed.");
+                break;
+            }
+            setObjectState(objA, 0);
+            if(getObjectVerbEntrypoint(objA, SetBoxes))
+                startObject2(objA, SetBoxes, [ vrb, objA ]);
+            break;
+
+        case TalkTo:
+            if(objA is Person)
+                egoSay("They don't seem to be listening.");
+            else
+                egoSay("It doesn't answer.");
+            break;
+
+        default:
+            egoSay("No.");
+            break;
+        }
+        waitForMessage();
+    }
+
+    // Called by the engine for every queued sentence.
+    script sentenceHandler(int vrb, int objA, int objB) {
+        int owner, tmp, act;
+
+        if(vrb == SntcLine) {
+            vrb = sntcVerb;
+            objA = sntcObjA;
+            objB = sntcObjB;
+        }
+
+        owner = getObjectOwner(objA);
+
+        // Use and Give need the object in the inventory first
+        while(isAnyOf(vrb, [ Use, Give ])) {
+            unless(objB) {
+                if(getObjectVerbEntrypoint(objA, Preposition)) {
+                    startObject2(objA, Preposition, [ vrb, objA ]);
+                    if(sntcPrepo) {
+                        setCurrentVerb(SntcLine);
+                        redrawVerb();
+                        return;
+                    }
+                }
+                break;
+            }
+            if(owner != VAR_EGO) {
+                if(tryPick == objA) {
+                    tryPick = 0;
+                    return;
+                }
+                if(getObjectVerbEntrypoint(objA, InventoryObject)) {
+                    startObject2(objA, InventoryObject, [ InventoryObject, objA ]);
+                    tryPick = VAR_RETURN;
+                } else
+                    tryPick = objA;
+                doSentence(vrb, tryPick, 0, objB);
+                doSentence(PickUp, objA, 0, 0);
+                return;
+            } else
+                tryPick = 0;
+            break;
+        }
+
+        // walk to the object if it's in the room
+        if(objA <= 0xF || owner == 0xF) {
+            walkActorToObj(VAR_EGO, objA, 0);
+            waitForActor(VAR_EGO);
+            if(objA <= 0xF)
+                actorFace(VAR_EGO, objA);
+        } else if(objB) if(objB <= 0xF || getObjectOwner(objB) == 0xF) {
+            walkActorToObj(VAR_EGO, objB, 0);
+            waitForActor(VAR_EGO);
+            if(objB <= 0xF)
+                actorFace(VAR_EGO, objB);
+        }
+
+        if(objA <= 0xF) if(actorObject[objA]) {
+            act = objA;
+            objA = actorObject[objA];
+        }
+
+        handsOn(vrb, act ? act : objA, objB);
+        do breakScript() while(isScriptRunning(handsOn));
+
+        // papers from his pockets are held up to be read
+        tmp = 0;
+        if(vrb == LookAt) if(objA > 0xF) if(objA is Paper) {
+            tmp = 1;
+            pose(VAR_EGO, BRIJ_READ);
+        }
+
+        if(getObjectVerbEntrypoint(objA, vrb)) {
+            startObject(2, objA, vrb, [ vrb, objA, objB ]);
+            do breakScript() until(cursorOn);
+        } else {
+            defaultAction(vrb, act ? act : objA, objB);
+        }
+        if(tmp) {
+            waitForMessage();
+            pose(VAR_EGO, 0);
+        }
+        if(sntcPrepo && !objB) return;
+        resetSntc(0);
+    }
+
+    script keyboardHandler(int key) {
+        switch(key) {
+        case 'q':
+            shutdown();
+            break;
+        }
+    }
+
+    // Receives every mouse click and key press.
+    script inputHandler(int area, int cmd, int btn) {
+        int invCount, invOffsetMax;
+
+        egoPrintBegin();
+        egoPrintOverhead();
+        actorPrintEnd();
+
+        if(area == 4) {
+            keyboardHandler(cmd);
+            return;
+        }
+
+        // A verb's own clickable patch is only as big as its word. A click
+        // anywhere else in its cell on the panel counts as well, so a thumb
+        // (or a hurried mouse) that lands beside the letters is not lost.
+        // (Such a click arrives as a click on the panel's own picture.)
+        if(area == 1 && (!cmd || cmd == backgroundVerb) && verbsOn && VAR_MOUSE_Y >= 152) {
+            if(VAR_MOUSE_X < 144) {
+                invCount = VAR_MOUSE_X / 48 + 3 * ((VAR_MOUSE_Y - 152) / 16);
+                switch(invCount) {
+                case 0: cmd = Give; break;
+                case 1: cmd = Open; break;
+                case 2: cmd = Close; break;
+                case 3: cmd = PickUp; break;
+                case 4: cmd = LookAt; break;
+                case 5: cmd = TalkTo; break;
+                case 6: cmd = Use; break;
+                case 7: cmd = Push; break;
+                case 8: cmd = Pull; break;
+                }
+            } else if(VAR_MOUSE_X < 160) {
+                if(VAR_MOUSE_Y < 176)
+                    cmd = invUp;
+                else
+                    cmd = invDown;
+            }
+        }
+
+        if(isAnyOf(cmd, [ Give, Open, Close, PickUp, LookAt, TalkTo, Use, Push, Pull ])) {
+            resetSntc(cmd);
+            return;
+        }
+
+        if(cmd == invUp || cmd == invDown) {
+            invCount = getInventoryCount(VAR_EGO);
+            invOffset += (cmd == invUp ? -1 : 1) * INVENTORY_COL;
+            invOffsetMax = ((invCount + INVENTORY_COL - 1) / INVENTORY_COL - INVENTORY_LINE) * INVENTORY_COL;
+            if(invOffset > invOffsetMax)
+                invOffset = invOffsetMax;
+            if(invOffset < 0) invOffset = 0;
+            Verbs::showVerbs(1);
+            inventoryHandler(0);
+            return;
+        }
+
+        stopSentence();
+        mouseWatch();
+
+        if(btn == 2) unless(sntcPrepo ? sntcObjB : sntcObjA) {
+            setCurrentActor(VAR_EGO);
+            setActorStanding();
+            resetSntc(0);
+            return;
+        }
+
+        if(sntcPrepo ? sntcObjB : sntcObjA) {
+            if(cmd) selVerb = sntcVerb;
+            if(btn == 2 && altVerb) {
+                selVerb = altVerb;
+                mouseWatch();
+            }
+            doSentence(sntcVerb, sntcObjA, 0, sntcObjB);
+            return;
+        }
+        if(area != 2) return;
+
+        if(selVerb) resetSntc(0);
+        walkActorTo(VAR_EGO, VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+    }
+
+    script setInventoryIcon(int icon, int slot) {
+        setCurrentVerb(slot);
+        setVerbObject(icon, Inventory);
+        redrawVerb();
+    }
+
+    script inventoryHandler(int obj) {
+        int i, count;
+
+        count = getInventoryCount(VAR_EGO);
+        for(i = 0 ; i < INVENTORY_SLOTS ; i++) {
+            if(i + invOffset < count) {
+                obj = findInventory(VAR_EGO, i + 1 + invOffset);
+                setInventoryIcon(obj, invSlot0 + i);
+            } else {
+                // an empty pocket shows the empty cell's own picture (Brij
+                // cleared the slot instead, which leaves a dark square where
+                // something has been used up)
+                setInventoryIcon(Inventory::nothing, invSlot0 + i);
+            }
+        }
+    }
+
+    script preEntry() {
+        Actors::loadObjects();
+    }
+
+    script quit() {
+        shutdown();
+    }
+
+    // First script the engine runs.
+    script main(int bootParam) {
+        VAR_MAINMENU_KEY = 319;      // F5
+        VAR_TALKSTOP_KEY = 46;       // .
+        VAR_RESTART_KEY = 322;       // F8
+        VAR_PAUSE_KEY = ' ';
+        VAR_CUTSCENEEXIT_KEY = 27;   // Esc
+
+        VAR_GAME_VERSION = 0;
+        // The colours of the engine's own pause bar, quit question and menu.
+        // They are slots in the interface's part of the palette (1 to 15, the
+        // same in every room): 13 the verb panel's brown, 14 its dark edge,
+        // 15 its lettering, 6 the highlight. Entries 25 to 48 are the four
+        // banners (text, fill, top, bottom, left, right); the rest is the menu.
+        VAR_GUI_COLORS[0] = [ 0x00, 0x00, 0x0F, 0x00, 0x0D, 0x0F, 0x06, 0x0E, 0x00, 0x0E,
+                              0x0F, 0x06, 0x0E, 0x0F, 0x0E, 0x0F, 0x0E, 0x0F, 0x0E, 0x0F,
+                              0x0E, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x0D, 0x0F, 0x0E, 0x0F,
+                              0x0E, 0x0F, 0x0D, 0x0F, 0x0E, 0x0F, 0x0E, 0x0F, 0x0D, 0x0F,
+                              0x0E, 0x0F, 0x0E, 0x0F, 0x0D, 0x0F, 0x0E, 0x0F, 0x0E, 0x00 ];
+
+        VAR_DEBUG_PASSWORD[0] = "";
+
+        VAR_PAUSE_MSG[0] = "Paused.";
+        VAR_QUIT_MSG[0] = "Leave the lot? (Y/N)Y";
+        VAR_RESTART_MSG[0] = "Start over? (Y/N)Y";
+
+        VAR_SAVE_BTN[0] = "Save";
+        VAR_LOAD_BTN[0] = "Load";
+        VAR_PLAY_BTN[0] = "Play";
+        VAR_CANCEL_BTN[0] = "Cancel";
+        VAR_QUIT_BTN[0] = "Quit";
+        VAR_OK_BTN[0] = "Ok";
+
+        VAR_SAVE_MSG[0] = "Saving '%%s'";
+        VAR_LOAD_MSG[0] = "Loading '%%s'";
+
+        VAR_MAIN_MENU_TITLE[0] = "The Night Before";
+        VAR_SAVE_MENU_TITLE[0] = "Save game";
+        VAR_LOAD_MENU_TITLE[0] = "Load game";
+
+        VAR_NOT_SAVED_MSG[0] = "Game NOT saved";
+        VAR_NOT_LOADED_MSG[0] = "Game NOT loaded";
+
+        VAR_GAME_DISK_MSG[0] = "Insert disk %%c";
+        VAR_ENTER_NAME_MSG[0] = "You must enter a name";
+        VAR_SAVE_DISK_MSG[0] = "Insert your save disk";
+
+        VAR_OPEN_FAILED_MSG[0] = "Failed to open %%s (%%c%%d)";
+        VAR_READ_ERROR_MSG[0] = "Read error on disk %%c (%%c%%d)";
+
+        VAR_TIMER_NEXT = 2;
+
+        VAR_VERB_SCRIPT = inputHandler;
+        VAR_SENTENCE_SCRIPT = sentenceHandler;
+        VAR_INVENTORY_SCRIPT = inventoryHandler;
+        VAR_CUTSCENE_START_SCRIPT = cutsceneStart;
+        VAR_CUTSCENE_END_SCRIPT = cutsceneEnd;
+        VAR_PRE_ENTRY_SCRIPT = preEntry;
+
+        loadRoom(ResRoom);
+        lockRoom(ResRoom);
+
+        // 144 lines of room, 56 lines of verbs
+        setScreen(0, 144);
+
+        dimInt(actorObject, 0x10);
+        dimInt(posed, 0x10);
+        // has to be used somewhere, or the linker leaves it out (see common.sch)
+        dottPad = 0;
+
+        initCharset(chtest);
+
+        showCursor();
+        mouseWatch();
+        soundWatch();
+        nudge();
+
+        printBegin();
+        printCenter();
+        printOverhead();
+        printEnd();
+
+        // Boot parameters for testing (scummvm -b N):
+        //   1      the wardrobe, without the opening lines
+        //   2      the story department, holding the character sheet and the wool
+        //   3      the screening room, holding the frames
+        //   4      the end card
+        //   1001   the game plays itself from the start and prints TEST lines
+        Verbs::setupVerbs();
+        Actors::setupActors();
+        screenEffect(0);
+        if(bootParam >= 1000) {
+            bootParam -= 1000;
+            gTest = 1;
+        }
+        switch(bootParam) {
+        case 2:
+            gotSketch = 1; gotPhoto = 1; gotWool = 1; madeSheet = 1;
+            pickupObject(Inventory::wool, Inventory);
+            pickupObject(Inventory::sheet, Inventory);
+            step(2);
+            fromRoom = 1;
+            startRoom(Story);
+            break;
+        case 3:
+            gotSketch = 1; gotPhoto = 1; gotWool = 1; madeSheet = 1; catGone = 1; wallFilled = 1; gotFrames = 1;
+            pickupObject(Inventory::frames, Inventory);
+            step(5);
+            fromRoom = 2;
+            startRoom(Screening);
+            break;
+        case 4:
+            startRoom(EndCard);
+            break;
+        case 1:
+            skipIntro = 1;
+        default:
+            startRoom(Wardrobe);
+            break;
+        }
+    }
+}

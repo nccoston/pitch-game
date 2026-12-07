@@ -1,0 +1,61 @@
+/* PITCH - actors and costumes */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "actors.sch"
+
+room Actors {
+
+    // The junior assistant. Until the assistant has pictures of their own,
+    // this is Brij's costume from Brij and the Long Wave, unchanged.
+    cost brijCost = "brij.cost";
+    cost catCost = "cat.cost";
+
+    // The mouth and legs are one drawing. Left alone, the engine would swap
+    // in a talking or standing picture whenever a line starts or ends, and if
+    // the assistant is walking at that moment the legs stop. So the talking
+    // pictures are only used when standing still, and never while a script
+    // is holding somebody in a pose.
+    script personTalk(int who, int frame) {
+        unless(posed[who] || isActorMoving(who))
+            animateActor(who, frame);
+    }
+
+    script setupActors() {
+        setCurrentActor(brij);
+        initActor();
+        setActorCostume(brijCost);
+        setActorName("assistant");
+        setActorWalkSpeed(3, 1);
+        setActorTalkColor(BRIJ_TALK_COLOR);
+        setActorWidth(24);
+        setActorAnimSpeed(3);
+        setActorTalkScript(personTalk);
+        // Speech is written along the top of the picture, above the speaker,
+        // so that it never lies across anybody's face.
+        setActorTalkPos(0, -200);
+
+        VAR_EGO = brij;
+
+        // The cat lies on the storyboard table, which is outside the walk
+        // boxes, and goes where it likes.
+        setCurrentActor(cat);
+        initActor();
+        setActorCostume(catCost);
+        setActorName("cat");
+        setActorWalkSpeed(4, 2);
+        setActorTalkColor(CAT_COLOR);
+        setActorWidth(16);
+        setActorAnimSpeed(3);
+        setActorTalkPos(0, -200);
+        setActorIgnoreBoxes();
+        setObjectClass(cat, [ 0x80 + Person ]);
+
+        setCurrentActor(VAR_EGO);
+    }
+
+    // Called before every room entry; nothing to load yet.
+    script loadObjects() {
+        return;
+    }
+}

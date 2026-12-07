@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Stand-in for macOS `sips` on Linux, covering only what tools/art.py and
+tools/web.sh ask of it:
+    sips -s format bmp|png|ico IN [-c H W --cropOffset Y X] [-z H W] --out OUT
+"""
+import sys, struct
+from PIL import Image
+a = sys.argv[1:]
+fmt, crop, off, size, out, src = "png", None, (None, None), None, None, None
+i = 0
+while i < len(a):
+    if a[i] == "-s" and a[i + 1] == "format": fmt = a[i + 2]; i += 3
+    elif a[i] == "-c": crop = (int(a[i + 1]), int(a[i + 2])); i += 3
+    elif a[i] == "--cropOffset": off = (int(a[i + 1]), int(a[i + 2])); i += 3
+    elif a[i] == "-z": size = (int(a[i + 1]), int(a[i + 2])); i += 3
+    elif a[i] == "--out": out = a[i + 1]; i += 2
+    else: src = a[i]; i += 1
+im = Image.open(src)
+if crop:
+    h, w = crop
+    y = off[0] if off[0] is not None else (im.height - h) // 2
+    x = off[1] if off[1] is not None else (im.width - w) // 2
+    im = im.crop((x, y, x + w, y + h))
+if size:
+    im = im.resize((size[1], size[0]), Image.NEAREST)
+if fmt == "bmp":
+    alpha = im.mode in ("RGBA", "LA") or "transparency" in im.info
+    im = im.convert("RGBA" if alpha else "RGB")
+    bp = 4 if alpha else 3
+    w, h = im.size
+    stride = (w * bp + 3) & ~3
+    px = im.tobytes("raw", "BGRA" if alpha else "BGR")
+    rows = [px[y * w * bp:(y + 1) * w * bp].ljust(stride, b"\0") for y in range(h - 1, -1, -1)]
+    data = b"".join(rows)
+    hdr = b"BM" + struct.pack("<IHHI", 54 + len(data), 0, 0, 54)
+    hdr += struct.pack("<IiiHHIIiiII", 40, w, h, 1, bp * 8, 0, len(data), 2835, 2835, 0, 0)
+    open(out, "wb").write(hdr + data)
+else:
+    im.save(out, format={"png": "PNG", "ico": "ICO"}[fmt])

@@ -1,0 +1,162 @@
+/* BRIJ - hero costume. Frames are 48x72 with the feet on the bottom row,
+ * sliced from paintings/brij_sheet.png by tools/art.py.
+ * Palette slots 224-255 of every room. West is the east frames mirrored. */
+
+palette([224-255]);
+flags = FLIP;
+
+picture walkE = { glob = "../graphics/brij/walk_E_??.bmp", position = { -24, -72 } };
+picture walkW = { glob = "../graphics/brij/walk_E_??.bmp", position = { -24, -72 } };
+picture walkS = { glob = "../graphics/brij/walk_S_??.bmp", position = { -24, -72 } };
+picture walkN = { glob = "../graphics/brij/walk_N_??.bmp", position = { -24, -72 } };
+
+picture standE = { path = "../graphics/brij/stand_E.bmp", position = { -24, -72 } };
+picture standW = { path = "../graphics/brij/stand_E.bmp", position = { -24, -72 } };
+picture standS = { path = "../graphics/brij/stand_S.bmp", position = { -24, -72 } };
+picture standN = { path = "../graphics/brij/stand_N.bmp", position = { -24, -72 } };
+
+picture talkE = { path = "../graphics/brij/talk_E_00.bmp", position = { -24, -72 } };
+picture talkW = { path = "../graphics/brij/talk_E_00.bmp", position = { -24, -72 } };
+picture talkS = { path = "../graphics/brij/talk_S_00.bmp", position = { -24, -72 } };
+
+limb body;
+
+anim walk = {
+    E = { body(walkE01, walkE02, walkE03, walkE04, walkE05, walkE00) };
+    W = { body(walkW01, walkW02, walkW03, walkW04, walkW05, walkW00) };
+    S = { body(walkS00, walkS01, walkS02, walkS03, walkS04, walkS05) };
+    N = { body(walkN00, walkN01, walkN02, walkN03, walkN04, walkN05) };
+};
+
+anim stand = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim init = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim talkStart = {
+    E = { body(talkE, talkE, standE, talkE, standE, standE) };
+    W = { body(talkW, talkW, standW, talkW, standW, standW) };
+    S = { body(talkS, talkS, standS, talkS, standS, standS) };
+    N = { body(standN) };
+};
+
+anim talkStop = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+/* The finale dance: six poses from paintings/brij_dance.png, 88x96.
+ * It is the same in every direction; facing west mirrors it. */
+picture dance = { glob = "../graphics/brij/dance_??.bmp", position = { -44, -96 } };
+
+anim dance @ 28 = {
+    E = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+    W = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+    S = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+    N = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+};
+
+/* The fights: six poses from paintings/brij_fight.png, 88x96. Each animation is one
+ * pose; facing west mirrors it. The numbers are the same in every fighter's costume. */
+picture fight = { glob = "../graphics/brij/fight_??.bmp", position = { -44, -96 } };
+
+anim guard @ 32 = {
+    E = { body(fight00) };
+    W = { body(fight00) };
+    S = { body(fight00) };
+    N = { body(fight00) };
+};
+
+anim windup @ 36 = {
+    E = { body(fight00) };
+    W = { body(fight00) };
+    S = { body(fight00) };
+    N = { body(fight00) };
+};
+
+anim punch @ 40 = {
+    E = { body(fight01) };
+    W = { body(fight01) };
+    S = { body(fight01) };
+    N = { body(fight01) };
+};
+
+anim block @ 44 = {
+    E = { body(fight02) };
+    W = { body(fight02) };
+    S = { body(fight02) };
+    N = { body(fight02) };
+};
+
+anim hit @ 48 = {
+    E = { body(fight03) };
+    W = { body(fight03) };
+    S = { body(fight03) };
+    N = { body(fight03) };
+};
+
+anim down @ 52 = {
+    E = { body(fight04) };
+    W = { body(fight04) };
+    S = { body(fight04) };
+    N = { body(fight04) };
+};
+
+anim win @ 56 = {
+    E = { body(fight05) };
+    W = { body(fight05) };
+    S = { body(fight05) };
+    N = { body(fight05) };
+};
+
+
+/* Things Brij does with his hands and feet: poses from paintings/brij_act.png
+ * and brij_move.png, 88x96. Each is the same whichever way he faces (west
+ * mirrors it), so turn him first. Numbers are for animateActor; see common.sch. */
+picture act = { glob = "../graphics/brij/act_??.bmp", position = { -44, -96 } };
+picture mov = { glob = "../graphics/brij/move_??.bmp", position = { -44, -96 } };
+
+anim reach @ 6 = { E = { body(act00) }; W = { body(act00) }; S = { body(act00) }; N = { body(act00) }; };
+anim reachUp @ 7 = { E = { body(act01) }; W = { body(act01) }; S = { body(act01) }; N = { body(act01) }; };
+anim crouch @ 8 = { E = { body(act02) }; W = { body(act02) }; S = { body(act02) }; N = { body(act02) }; };
+anim reachBack @ 9 = { E = { body(act03) }; W = { body(act03) }; S = { body(act03) }; N = { body(act03) }; };
+anim read @ 10 = { E = { body(act04) }; W = { body(act04) }; S = { body(act04) }; N = { body(act04) }; };
+anim startled @ 11 = { E = { body(act05) }; W = { body(act05) }; S = { body(act05) }; N = { body(act05) }; };
+anim climb @ 12 = { E = { body(mov00, mov00, mov06, mov06) }; W = { body(mov00, mov00, mov06, mov06) }; S = { body(mov00, mov00, mov06, mov06) }; N = { body(mov00, mov00, mov06, mov06) }; };
+anim push @ 13 = { E = { body(mov02) }; W = { body(mov02) }; S = { body(mov02) }; N = { body(mov02) }; };
+anim pull @ 14 = { E = { body(mov03) }; W = { body(mov03) }; S = { body(mov03) }; N = { body(mov03) }; };
+anim strike @ 15 = { E = { body(mov04) }; W = { body(mov04) }; S = { body(mov04) }; N = { body(mov04) }; };
+anim sing @ 16 = { E = { body(mov05) }; W = { body(mov05) }; S = { body(mov05) }; N = { body(mov05) }; };
+
+/* Brij on the plantation handcar (rail.scc): six pictures of him and the cart
+ * together, from paintings/brij_cart.png, 104x104, wheels on the bottom row. */
+picture cart = { glob = "../graphics/brij/cart_??.bmp", position = { -52, -104 } };
+
+anim cartUp @ 17 = { E = { body(cart00) }; W = { body(cart00) }; S = { body(cart00) }; N = { body(cart00) }; };
+anim cartDown @ 18 = { E = { body(cart01) }; W = { body(cart01) }; S = { body(cart01) }; N = { body(cart01) }; };
+anim cartDuck @ 19 = { E = { body(cart02) }; W = { body(cart02) }; S = { body(cart02) }; N = { body(cart02) }; };
+anim cartLook @ 20 = { E = { body(cart03) }; W = { body(cart03) }; S = { body(cart03) }; N = { body(cart03) }; };
+anim cartGrab @ 21 = { E = { body(cart04) }; W = { body(cart04) }; S = { body(cart04) }; N = { body(cart04) }; };
+anim cartWin @ 22 = { E = { body(cart05) }; W = { body(cart05) }; S = { body(cart05) }; N = { body(cart05) }; };
+
+/* Brij on Maeve's bicycle (bike.scc): six pictures of him and the bicycle
+ * together, from paintings/brij_bike.png, 80x80, wheels on the bottom row. */
+picture bike = { glob = "../graphics/brij/bike_??.bmp", position = { -40, -80 } };
+
+anim bikeA @ 23 = { E = { body(bike00) }; W = { body(bike00) }; S = { body(bike00) }; N = { body(bike00) }; };
+anim bikeB @ 24 = { E = { body(bike01) }; W = { body(bike01) }; S = { body(bike01) }; N = { body(bike01) }; };
+anim bikeHop @ 25 = { E = { body(bike02) }; W = { body(bike02) }; S = { body(bike02) }; N = { body(bike02) }; };
+anim bikeLook @ 26 = { E = { body(bike03) }; W = { body(bike03) }; S = { body(bike03) }; N = { body(bike03) }; };
+anim bikeSplash @ 27 = { E = { body(bike04) }; W = { body(bike04) }; S = { body(bike04) }; N = { body(bike04) }; };
+anim bikeWin @ 29 = { E = { body(bike05) }; W = { body(bike05) }; S = { body(bike05) }; N = { body(bike05) }; };

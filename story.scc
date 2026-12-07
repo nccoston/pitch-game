@@ -1,0 +1,292 @@
+/* PITCH - room 2: the story department. Step two of the method: frames.
+ * The storyboard wall is empty and the studio cat is asleep on the table in
+ * front of it. The wool moves the cat. The character sheet fills the four
+ * panels (reveal one), and then the frames can be taken. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "actors.sch"
+#include "inventory.sch"
+#include "pack.sch"
+
+room Story {
+    object wall;
+}
+
+room Story {
+
+    image = "graphics/rooms/story.bmp";
+    zplane = { "graphics/rooms/story_mask1.bmp" };
+    boxd = "graphics/rooms/story.box";
+    trans = 0;
+
+    // Reveal one: the four frames over the whole picture (tools/pitch.py).
+    object closeup {
+        x = 0;
+        y = 0;
+        w = 320;
+        h = 144;
+        states = {
+            { 0, 0, "graphics/story/closeup.bmp" }
+        };
+    }
+
+    object doorW {
+        x = 8;
+        y = 32;
+        w = 40;
+        h = 80;
+        name = "wardrobe";
+        class = { NoHands };
+        dir = WEST;
+        hs_x = 22;
+        hs_y = 84;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Back to the wardrobe department.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            fromRoom = 2;
+            ResRoom::throughDoor(30, 116, Wardrobe);
+            return;
+        }
+    }
+
+    // The cat goes after the wool: down off the table and out of the door.
+    local script catLeaves() {
+        cutscene(2) {
+            setObjectOwner(Inventory::wool, 0);
+            ResRoom::inventoryHandler(0);
+            ResRoom::pose(cat, CAT_SIT);
+            delay(40);
+            actorSay(cat, "Mrrp?");
+            waitForMessage();
+            ResRoom::pose(cat, 0);
+            walkActorTo(cat, 110, 128);
+            waitForActor(cat);
+            walkActorTo(cat, 4, 128);
+            waitForActor(cat);
+            putActorAt(cat, 0, 0, 0);
+            actorObject[cat] = 0;
+            catGone = 1;
+            ResRoom::step(3);
+            egoSay("One cat, moved. The table is clear.");
+            waitForMessage();
+        }
+    }
+
+    object catObj {
+        name = "studio cat";
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The studio cat, asleep on the storyboard table.");
+            return;
+        case TalkTo:
+            egoSay("Excuse me. I need the table.");
+            waitForMessage();
+            actorSay(cat, "...");
+            return;
+        case PickUp:
+        case Push:
+        case Pull:
+            egoSay("It has claws, and I have until nine.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::wool) {
+                catLeaves();
+                return;
+            }
+            egoSay("The cat isn't interested in that.");
+            return;
+        }
+    }
+
+    // The frames go up: the panels fill in, and the picture closes in on them.
+    local script fillWall() {
+        cutscene(2) {
+            try {
+                ResRoom::pose(VAR_EGO, BRIJ_REACH_UP);
+                delay(20);
+                startSound(ResRoom::pickupSnd);
+                setObjectOwner(Inventory::sheet, 0);
+                ResRoom::inventoryHandler(0);
+                setObjectState(wall, 1);
+                wallFilled = 1;
+                ResRoom::step(4);
+                delay(30);
+                ResRoom::pose(VAR_EGO, 0);
+                egoSay("With the character settled, the frames come easily.");
+                waitForMessage();
+                // reveal one: nothing is written over the frames
+                putActorAt(VAR_EGO, 0, 0, 0);
+                setObjectState(closeup, 1);
+                delay(270);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        setObjectState(closeup, 0);
+        ResRoom::pose(VAR_EGO, 0);
+        putActorAt(VAR_EGO, 160, 118, Story);
+        animateActor(VAR_EGO, FACE_NORTH);
+        ResRoom::overhead();
+        egoSay(PACK_LOOK_FRAMES);
+        if(gTest) dbgPrint("TEST reveal one");
+    }
+
+    object wall {
+        x = 88;
+        y = 16;
+        w = 144;
+        h = 56;
+        name = "storyboard wall";
+        dir = NORTH;
+        hs_x = 72;
+        hs_y = 100;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/story/panels.bmp" }
+        };
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(gotFrames)
+                egoSay("Four empty panels again. The frames are in my pocket.");
+            else if(wallFilled)
+                egoSay("Four frames, and the same face in every one.");
+            else
+                egoSay("The storyboard wall. Four empty panels and no picture.");
+            return;
+        case UsedWith:
+            if(objB == Inventory::sheet) {
+                unless(catGone) {
+                    egoSay("I can't reach the wall. The cat is asleep on the table in front of it.");
+                    return;
+                }
+                fillWall();
+                return;
+            }
+            if(objB == Inventory::sketch || objB == Inventory::photo) {
+                egoSay("Half a character. The wall needs the whole one.");
+                return;
+            }
+            egoSay("That doesn't belong on the storyboard.");
+            return;
+        case PickUp:
+        case Use:
+        case WalkTo:
+            if(wallFilled && !gotFrames) {
+                startSound(ResRoom::pickupSnd);
+                pickupObject(Inventory::frames, Inventory);
+                setObjectState(wall, 0);
+                gotFrames = 1;
+                ResRoom::step(5);
+                egoSay("Four frames. Now they need to move.");
+                return;
+            }
+            if(vrb == WalkTo) return;
+            if(gotFrames)
+                egoSay("I have what I need from it.");
+            else
+                egoSay("There's nothing on it to take.");
+            return;
+        }
+    }
+
+    object table {
+        x = 96;
+        y = 80;
+        w = 128;
+        h = 24;
+        name = "table";
+        dir = NORTH;
+        hs_x = 64;
+        hs_y = 36;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(catGone)
+                egoSay("The storyboard table. Pencils, and some cat hair.");
+            else
+                egoSay("The storyboard table. Pencils, and one cat.");
+            return;
+        }
+    }
+
+    object doorE {
+        x = 272;
+        y = 32;
+        w = 40;
+        h = 80;
+        name = "screening room";
+        class = { NoHands };
+        dir = EAST;
+        hs_x = 18;
+        hs_y = 84;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The screening room is through there.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            fromRoom = 2;
+            ResRoom::throughDoor(290, 116, Screening);
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        dbgPrint("TEST story department");
+        unless(madeSheet) {
+            doSentence(WalkTo, doorW, 0, 0);
+            return;
+        }
+        doSentence(Use, Inventory::sheet, 0, wall);
+        T_SETTLE;
+        if(wallFilled) dbgPrint("TEST FAIL: the wall filled with the cat on the table");
+        doSentence(Use, Inventory::wool, 0, cat);
+        T_SETTLE;
+        if(catGone) dbgPrint("TEST the cat has gone");
+        doSentence(Use, Inventory::sheet, 0, wall);
+        T_SETTLE;
+        doSentence(WalkTo, wall, 0, 0);
+        T_SETTLE;
+        if(gotFrames) dbgPrint("TEST frames taken");
+        doSentence(WalkTo, doorE, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::playAmbience(0);
+        setObjectClass(closeup, [ 0x80 + ClassUntouchable ]);
+        setObjectState(closeup, 0);
+        if(wallFilled && !gotFrames)
+            setObjectState(wall, 1);
+        else
+            setObjectState(wall, 0);
+        unless(catGone) {
+            putActorAt(cat, 160, 88, Story);
+            ResRoom::pose(cat, CAT_SLEEP);
+            actorObject[cat] = catObj;
+        }
+        if(fromRoom == 3)
+            putActorAt(VAR_EGO, 290, 116, Story);
+        else
+            putActorAt(VAR_EGO, 30, 116, Story);
+        ResRoom::enterPlace();
+        if(fromRoom == 3)
+            walkActorTo(VAR_EGO, 256, 126);
+        else
+            walkActorTo(VAR_EGO, 64, 126);
+    }
+}

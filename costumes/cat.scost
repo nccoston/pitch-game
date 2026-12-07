@@ -1,0 +1,26 @@
+/* PITCH - the studio cat. Frames are 48x32 with the paws on the bottom row,
+ * sliced from paintings/cat_sheet.png by tools/pitch.py. It uses the local
+ * costume colours 160-191 of the story department. West is east mirrored. */
+
+palette([160-191]);
+flags = FLIP;
+
+picture sleep = { path = "../graphics/cat/sleep.bmp", position = { -24, -32 } };
+picture sit = { path = "../graphics/cat/sit.bmp", position = { -24, -32 } };
+picture walk = { glob = "../graphics/cat/walk_??.bmp", position = { -24, -32 } };
+
+limb body;
+
+anim walk = {
+    E = { body(walk00, walk01, walk02, walk03) };
+    W = { body(walk00, walk01, walk02, walk03) };
+    S = { body(walk00, walk01, walk02, walk03) };
+    N = { body(walk00, walk01, walk02, walk03) };
+};
+anim stand = { E = { body(sit) }; W = { body(sit) }; S = { body(sit) }; N = { body(sit) }; };
+anim init = { E = { body(sleep) }; W = { body(sleep) }; S = { body(sleep) }; N = { body(sleep) }; };
+anim talkStart = { E = { body(sit) }; W = { body(sit) }; S = { body(sit) }; N = { body(sit) }; };
+anim talkStop = { E = { body(sit) }; W = { body(sit) }; S = { body(sit) }; N = { body(sit) }; };
+
+anim asleep @ 6 = { E = { body(sleep) }; W = { body(sleep) }; S = { body(sleep) }; N = { body(sleep) }; };
+anim sitUp @ 7 = { E = { body(sit) }; W = { body(sit) }; S = { body(sit) }; N = { body(sit) }; };
