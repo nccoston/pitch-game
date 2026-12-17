@@ -143,3 +143,32 @@ clip is Seedance 2.5.
   played, and the pauses between clicks were longer than a player's. The
   grey-box ran 1 min 55 s.
 - Not checked: Safari, and a person at the mouse.
+
+## 2026-12-16: sound
+
+Nick asked for sound after playing. Made in Magnific (ElevenLabs music and
+sound-effect models), in the "No Picture Yet" project. Converted the way Brij
+does it: `python3 tools/audio.py` writes 8-bit 22 kHz VOC files to `sounds/`.
+
+| Sound | Where it plays | Takes | Picked | Credits |
+| --- | --- | --- | --- | --- |
+| `lot_night` | wardrobe, story department, screening room until the show; loops | 2 x 75 s | the one with a melody that keeps moving (the other repeats one 4-second bar) | 3,000 |
+| `film_score` | from "Lights down" to the end card, once | 2 x 40 s | the one that builds slowly to a swell; the first 5 seconds of near-silence are cut | 1,600 |
+| `end_theme` | the end card; loops | 2 x 30 s | the steadier one | 1,200 |
+| `rain` | wardrobe and story department; loops | 2 x 20 s | the fuller one, mixed low | 200 |
+| `projector` | during the show; loops | 2 x 15 s | the steadier one | 150 |
+| `cat` | the cat's "Mrrp?" | 3 x 2 s | the shortest single chirp | 30 |
+| **Total** | | | | **6,180** |
+
+Picked by measuring each take's loudness every half second, not by ear:
+Nick's ear-check is still to come. Every take is kept in `audio/takes/`.
+The door, pickup and click sounds are still Brij's.
+
+Checked: the self-test passes, and ScummVM's sound log shows each sound
+starting where it should (night tune and rain in the wardrobe, the cat in the
+story department, rain looping, projector and score at the show, end theme on
+the end card). The browser pane gives a background tab no audio output, so the
+levels were not measured in the game itself.
+
+Balance after: 569,417. The account went down by 6,660 over the same time; the
+other 480 is not from anything listed here.

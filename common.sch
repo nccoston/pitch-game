@@ -143,6 +143,12 @@ room ResRoom {
     sound doorSnd;
     sound pickupSnd;
     sound clickSnd;
+    sound catSnd;
+    sound rainSnd;
+    sound projectorSnd;
+    sound lotMusic;
+    sound filmMusic;
+    sound endMusic;
 
     script playMusic(int snd);
     script playAmbience(int snd);

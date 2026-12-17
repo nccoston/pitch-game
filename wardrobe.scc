@@ -247,7 +247,8 @@ room Wardrobe {
 
     local script entry() {
         if(gTest) selfTest();
-        ResRoom::playAmbience(0);
+        ResRoom::playAmbience(ResRoom::rainSnd);
+        ResRoom::playMusic(ResRoom::lotMusic);
         if(beenHere) {
             // coming back in from the story department
             putActorAt(VAR_EGO, 282, 122, Wardrobe);

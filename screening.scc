@@ -136,6 +136,10 @@ room Screening {
                 waitForMessage();
                 setObjectOwner(Inventory::frames, 0);
                 startSound(ResRoom::clickSnd);
+                // the night tune stops, the projector runs, the picture has its own score
+                ResRoom::playMusic(0);
+                ResRoom::playAmbience(ResRoom::projectorSnd);
+                startSound(ResRoom::filmMusic);
                 lights(255, 75, -15);
                 do breakScript() while(isScriptRunning(lights));
                 // on the screen across the room
@@ -164,7 +168,8 @@ room Screening {
         shown = 1;
         ResRoom::step(6);
         if(gTest) dbgPrint("TEST reveal two");
-        // lights up
+        // lights up; the score plays on to its end
+        ResRoom::playAmbience(0);
         setObjectState(bigscreen, 0);
         setObjectState(screen, 0);
         putActorAt(VAR_EGO, 128, 124, Screening);
@@ -235,6 +240,7 @@ room Screening {
     local script entry() {
         if(gTest) selfTest();
         ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::lotMusic);
         setObjectClass(bigscreen, [ 0x80 + ClassUntouchable ]);
         setObjectState(bigscreen, 0);
         setObjectState(screen, 0);

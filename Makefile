@@ -19,7 +19,8 @@ SCC_FLAGS = -V 6 -I $(SCUMMC)/include -I . -R .
 SRCS = common.scc verbs.scc actors.scc inventory.scc wardrobe.scc story.scc screening.scc
 OBJS = $(SRCS:.scc=.roobj)
 CHARS = talk.char ui.char
-SOUNS = door.soun pickup.soun click.soun
+SOUNS = door.soun pickup.soun click.soun cat.soun rain.soun projector.soun \
+        lot_night.soun film_score.soun end_theme.soun
 PACK ?= sample
 SOUN = $(BIN)/soun
 

@@ -63,6 +63,7 @@ room Story {
             ResRoom::inventoryHandler(0);
             ResRoom::pose(cat, CAT_SIT);
             delay(40);
+            startSound(ResRoom::catSnd);
             actorSay(cat, "Mrrp?");
             waitForMessage();
             ResRoom::pose(cat, 0);
@@ -267,7 +268,8 @@ room Story {
 
     local script entry() {
         if(gTest) selfTest();
-        ResRoom::playAmbience(0);
+        ResRoom::playAmbience(ResRoom::rainSnd);
+        ResRoom::playMusic(ResRoom::lotMusic);
         setObjectClass(closeup, [ 0x80 + ClassUntouchable ]);
         setObjectState(closeup, 0);
         if(wallFilled && !gotFrames)

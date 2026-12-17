@@ -21,6 +21,8 @@ room EndCard {
         Verbs::showVerbs(0);
         ResRoom::hideCursor();
         ResRoom::playAmbience(0);
+        stopSound(ResRoom::filmMusic);
+        ResRoom::playMusic(ResRoom::endMusic);
         ResRoom::fadeIn();
         if(gTest) dbgPrint("TEST end card: PASS");
     }
@@ -36,6 +38,13 @@ room ResRoom {
     sound doorSnd = "door.soun";
     sound pickupSnd = "pickup.soun";
     sound clickSnd = "click.soun";
+    // made for this game (audio/, tools/audio.py)
+    sound catSnd = "cat.soun";
+    sound rainSnd = "rain.soun";
+    sound projectorSnd = "projector.soun";
+    sound lotMusic = "lot_night.soun";
+    sound filmMusic = "film_score.soun";
+    sound endMusic = "end_theme.soun";
 
     // Switch the looping music; 0 stops it.
     script playMusic(int snd) {
