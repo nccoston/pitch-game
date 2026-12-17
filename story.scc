@@ -34,14 +34,14 @@ room Story {
 
     object doorW {
         x = 8;
-        y = 32;
-        w = 40;
-        h = 80;
+        y = 24;
+        w = 48;
+        h = 88;
         name = "wardrobe";
         class = { NoHands };
         dir = WEST;
         hs_x = 22;
-        hs_y = 84;
+        hs_y = 92;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -219,15 +219,15 @@ room Story {
     }
 
     object doorE {
-        x = 272;
-        y = 32;
-        w = 40;
-        h = 80;
+        x = 264;
+        y = 24;
+        w = 48;
+        h = 88;
         name = "screening room";
         class = { NoHands };
         dir = EAST;
         hs_x = 18;
-        hs_y = 84;
+        hs_y = 92;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -275,7 +275,7 @@ room Story {
         else
             setObjectState(wall, 0);
         unless(catGone) {
-            putActorAt(cat, 160, 88, Story);
+            putActorAt(cat, 160, 84, Story);
             ResRoom::pose(cat, CAT_SLEEP);
             actorObject[cat] = catObj;
         }

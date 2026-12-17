@@ -60,7 +60,7 @@ int *actorObject;
 // actor -> 1 while a script holds them in a pose (see ResRoom::pose)
 int *posed;
 
-// The player's extra animations (costumes/brij.scost), for ResRoom::pose
+// The player's extra animations (costumes/assistant.scost), for ResRoom::pose
 #define BRIJ_REACH      6
 #define BRIJ_REACH_UP   7
 #define BRIJ_CROUCH     8

@@ -6,9 +6,8 @@
 
 room Actors {
 
-    // The junior assistant. Until the assistant has pictures of their own,
-    // this is Brij's costume from Brij and the Long Wave, unchanged.
-    cost brijCost = "brij.cost";
+    // The junior assistant (costumes/assistant.scost).
+    cost assistantCost = "assistant.cost";
     cost catCost = "cat.cost";
 
     // The mouth and legs are one drawing. Left alone, the engine would swap
@@ -24,7 +23,7 @@ room Actors {
     script setupActors() {
         setCurrentActor(brij);
         initActor();
-        setActorCostume(brijCost);
+        setActorCostume(assistantCost);
         setActorName("assistant");
         setActorWalkSpeed(3, 1);
         setActorTalkColor(BRIJ_TALK_COLOR);

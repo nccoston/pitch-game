@@ -69,13 +69,13 @@ room Screening {
     }
 
     object screen {
-        x = 64;
-        y = 16;
-        w = 128;
-        h = 72;
+        x = 88;
+        y = 24;
+        w = 96;
+        h = 56;
         name = "screen";
         dir = NORTH;
-        hs_x = 64;
+        hs_x = 40;
         hs_y = 100;
         states = {
             { 0, 0, "graphics/screening/screen1.bmp" },
@@ -102,7 +102,7 @@ room Screening {
         x = 72;
         y = 96;
         w = 112;
-        h = 16;
+        h = 24;
         name = "seats";
         dir = NORTH;
         hs_x = 56;
@@ -187,14 +187,14 @@ room Screening {
     }
 
     object projector {
-        x = 232;
-        y = 56;
-        w = 40;
-        h = 56;
+        x = 224;
+        y = 32;
+        w = 56;
+        h = 88;
         name = "projector";
         dir = EAST;
         hs_x = -8;
-        hs_y = 64;
+        hs_y = 92;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:

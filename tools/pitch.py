@@ -9,7 +9,7 @@ resample, the median-cut palette, the dithering, sprite slicing, icons.
 
 Fixed in every version (paintings/):
     wardrobe.png, wardrobe_empty.png, story.png, screening.png, endcard.png
-    cat_sheet.png, icons_sheet.png
+    cat_sheet.png, icons_sheet.png, assistant_sheet.png, assistant_act.png
 Swapped for each prospect (pack/<name>/, see NEW_PROSPECT.md):
     manifest.json, sheet.png, frame1-4.png, still1-8.png
 
@@ -102,6 +102,35 @@ def build_cat():
         frames["walk_%02d" % i] = shrink(rows, mask, grid[0][2 + i], scale, L.CAT_W, L.CAT_H, anchor="centre")
     pal, canvases = quantise_frames(frames)
     return write_costume_frames("cat", pal, canvases), canvases
+
+ASSISTANT_HEIGHT = 68              # pixels, standing: a grown-up, a little taller than Brij
+
+def build_assistant():
+    """The junior assistant: a sheet of 4 rows of 6 (walking east, south and
+    north; then standing and talking each way, and reaching) and a row of six
+    things done with the hands (reach, reach up, crouch, reach from behind,
+    read, startled)."""
+    rows = decode(os.path.join(P, "assistant_sheet.png"))
+    grid, mask = find_figures(rows)
+    assert [len(r) for r in grid] == [6, 6, 6, 6], "assistant sheet: expected 4 rows of 6, got %s" % [len(r) for r in grid]
+    front = grid[3][2]
+    scale = ASSISTANT_HEIGHT / (front[3] - front[1])
+    def get(r, c):
+        return shrink(rows, mask, grid[r][c], scale, art.SPRITE_W, art.SPRITE_H)
+    frames = {}
+    for c in range(6):
+        frames["walk_E_%02d" % c] = get(0, c)
+        frames["walk_S_%02d" % c] = get(1, c)
+        frames["walk_N_%02d" % c] = get(2, c)
+    frames["stand_E"] = get(3, 0)
+    frames["stand_S"] = get(3, 2)
+    frames["stand_N"] = get(3, 4)
+    frames["talk_E_00"] = art.graft_head(frames["stand_E"], get(3, 1))
+    frames["talk_S_00"] = art.graft_head(frames["stand_S"], get(3, 3))
+    art.ACTS["assistant"] = [("act", "assistant_act.png", 0, ASSISTANT_HEIGHT)]
+    frames.update(art.act_frames("assistant"))
+    pal, canvases = quantise_frames(frames)
+    return write_costume_frames("assistant", pal, canvases), canvases
 
 def build_icons(pack):
     frames = {}
@@ -276,7 +305,7 @@ def main():
         os.makedirs(os.path.join(G, sub), exist_ok=True)
 
     fixed = base_palette()
-    ego_pal = bmp_palette(os.path.join(G, "brij", "stand_S.bmp"))
+    ego_pal, ego_frames = build_assistant()
     for i in range(1, 32):
         fixed[EGO_BASE + i] = ego_pal[i]
     icon_pal, icons = build_icons(pack)
@@ -295,11 +324,7 @@ def main():
         write_bmp8(os.path.join(G, "inventory", iname + ".bmp"), out, fixed)
     write_bmp8(os.path.join(G, "inventory", "nothing.bmp"), icon_cell(), fixed)
 
-    ego = Canvas(48, 72, 0)
-    d = open(os.path.join(G, "brij", "stand_S.bmp"), "rb").read()
-    off = struct.unpack("<I", d[10:14])[0]
-    for y in range(72):
-        ego.d[71 - y] = bytearray(d[off + y * 48:off + y * 48 + 48])
+    ego = ego_frames["stand_S"]
 
     for rname, built in (("wardrobe", build_wardrobe(fixed)),
                          ("story", build_story(fixed, pack, cat_pal)),

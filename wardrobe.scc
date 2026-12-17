@@ -20,13 +20,13 @@ room Wardrobe {
 
     object mannequin {
         x = 48;
-        y = 64;
+        y = 80;
         w = 32;
-        h = 48;
+        h = 40;
         name = "mannequin";
         dir = NORTH;
         hs_x = 16;
-        hs_y = 56;
+        hs_y = 44;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -42,13 +42,13 @@ room Wardrobe {
 
     object sketch {
         x = 56;
-        y = 40;
-        w = 16;
-        h = 24;
+        y = 48;
+        w = 24;
+        h = 32;
         name = "costume sketch";
         dir = NORTH;
-        hs_x = 8;
-        hs_y = 80;
+        hs_x = 12;
+        hs_y = 76;
         trans = 0;
         states = {
             { 0, 0, "graphics/wardrobe/sketch.bmp" }
@@ -76,13 +76,13 @@ room Wardrobe {
 
     object rack {
         x = 88;
-        y = 40;
-        w = 40;
+        y = 48;
+        w = 64;
         h = 72;
         name = "costume rack";
         dir = NORTH;
-        hs_x = 20;
-        hs_y = 80;
+        hs_x = 32;
+        hs_y = 76;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -95,14 +95,14 @@ room Wardrobe {
     }
 
     object mirror {
-        x = 144;
-        y = 24;
-        w = 32;
-        h = 80;
+        x = 160;
+        y = 72;
+        w = 24;
+        h = 48;
         name = "mirror";
         dir = NORTH;
-        hs_x = 16;
-        hs_y = 96;
+        hs_x = 12;
+        hs_y = 52;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -112,14 +112,14 @@ room Wardrobe {
     }
 
     object photo {
-        x = 176;
-        y = 32;
-        w = 16;
-        h = 16;
+        x = 168;
+        y = 48;
+        w = 24;
+        h = 24;
         name = "publicity photo";
         dir = NORTH;
-        hs_x = 8;
-        hs_y = 88;
+        hs_x = 4;
+        hs_y = 76;
         trans = 0;
         states = {
             { 0, 0, "graphics/wardrobe/photo.bmp" }
@@ -147,13 +147,13 @@ room Wardrobe {
 
     object wool {
         x = 224;
-        y = 80;
-        w = 16;
-        h = 16;
+        y = 96;
+        w = 24;
+        h = 24;
         name = "ball of wool";
         dir = NORTH;
-        hs_x = 8;
-        hs_y = 40;
+        hs_x = 4;
+        hs_y = 28;
         trans = 0;
         states = {
             { 0, 0, "graphics/wardrobe/wool.bmp" }
@@ -179,15 +179,15 @@ room Wardrobe {
     }
 
     object basket {
-        x = 216;
-        y = 96;
-        w = 32;
+        x = 208;
+        y = 104;
+        w = 16;
         h = 16;
         name = "sewing basket";
         class = { Low };
         dir = NORTH;
-        hs_x = 16;
-        hs_y = 24;
+        hs_x = 8;
+        hs_y = 20;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -204,15 +204,15 @@ room Wardrobe {
     }
 
     object door {
-        x = 272;
+        x = 256;
         y = 32;
-        w = 40;
-        h = 80;
+        w = 48;
+        h = 88;
         name = "story department";
         class = { NoHands };
         dir = EAST;
-        hs_x = 18;
-        hs_y = 84;
+        hs_x = 24;
+        hs_y = 92;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -250,7 +250,7 @@ room Wardrobe {
         ResRoom::playAmbience(0);
         if(beenHere) {
             // coming back in from the story department
-            putActorAt(VAR_EGO, 290, 116, Wardrobe);
+            putActorAt(VAR_EGO, 282, 122, Wardrobe);
             ResRoom::enterPlace();
             walkActorTo(VAR_EGO, 256, 126);
             return;

@@ -40,10 +40,10 @@ tentacle: tentacle.000 tentacle.001
 
 # extra dependencies: resources referenced at compile time
 common.roobj: $(CHARS) $(SOUNS)
-actors.roobj: brij.cost cat.cost
+actors.roobj: assistant.cost cat.cost
 
-brij.cost brij_anim.sch: costumes/brij.scost $(wildcard graphics/brij/*.bmp)
-	$(COST) -o brij.cost -I costumes -header brij_anim.sch -prefix brij_anim_ $<
+assistant.cost: costumes/assistant.scost $(wildcard graphics/assistant/*.bmp)
+	$(COST) -o assistant.cost -I costumes $<
 
 cat.cost: costumes/cat.scost $(wildcard graphics/cat/*.bmp)
 	$(COST) -o cat.cost -I costumes $<

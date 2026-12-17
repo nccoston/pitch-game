@@ -51,7 +51,7 @@ sfx_volume=192
 speech_volume=192
 
 [pitch]
-description=Pitch game
+description=__PAGE_TITLE__
 gameid=tentacle
 engineid=scumm
 path=/data/games/pitch
@@ -98,6 +98,10 @@ page = (page.replace("__BIG_FILES__", big).replace("__SCUMMVM_TAG__", tag)
             .replace("__PAGE_TITLE__", esc(m["page_title"]))
             .replace("__PAGE_DESCRIPTION__", esc(m["page_description"])))
 open(os.path.join(web, "index.html"), "w").write(page)
+# the browser tab shows ScummVM's name for the game while it runs
+ini = os.path.join(web, "scummvm.ini")
+text = open(ini).read().replace("__PAGE_TITLE__", m["page_title"].replace("[PLACEHOLDER]", "").strip())
+open(ini, "w").write(text)
 PY
 
 du -sh "$WEB" | sed 's/^/packed: /'

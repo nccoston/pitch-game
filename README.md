@@ -14,9 +14,11 @@ without frames.
 | 2. Story department | Frames | Moves the cat with the wool, uses the character sheet on the storyboard wall | Four panels fill in (reveal one), then the frames |
 | 3. Screening room | Motion | Uses the frames on the projector | The picture moves (reveal two), then the end card |
 
-**State of this build: grey-box.** Every picture is a flat stand-in written by
-`tools/greybox.py`, the assistant wears Brij's costume, and every line of
-dialogue is a placeholder (see `script.txt`). The puzzle works from end to end.
+**State of this build: finished sample, art made in Magnific (16 December 2026).**
+The rooms, the assistant, the cat, the icons, the end card and the sample pack
+(character sheet, four frames, eight stills, clip) are all generated art; how
+each was made is in `BUILD_LOG.md`. The script is approved as written. Do not
+run `make greybox` now: it writes flat stand-ins over the paintings.
 
 ## Layout
 
@@ -28,7 +30,7 @@ dialogue is a placeholder (see `script.txt`). The puzzle works from end to end.
 - `pack/<name>/`         the content pack: what changes for each prospect (see `NEW_PROSPECT.md`)
 - `tools/pitch.py`       paintings and a pack to engine-ready graphics; uses the steps in Brij's `tools/art.py`
 - `tools/layout.py`      every rectangle the art tool and the room scripts share
-- `tools/greybox.py`     writes the flat stand-in art
+- `tools/greybox.py`     writes the flat stand-in art (only for starting a game from scratch)
 - `tools/web.sh`         packs the browser edition into `web/`
 - `tools/linux/`         stand-ins for two macOS commands, for building on Linux
 - `build.sh`             art, game and browser edition in one go

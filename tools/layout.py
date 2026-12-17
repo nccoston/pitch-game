@@ -7,9 +7,9 @@ changes here, change the same number in the room's .scc file.
 
 # The wardrobe department: three things to take. (x, y, w, h)
 WARDROBE_ITEMS = {
-    "sketch": (56, 40, 16, 24),     # pinned to the mannequin
-    "photo":  (176, 32, 16, 16),    # tucked in the mirror frame
-    "wool":   (224, 80, 16, 16),    # on top of the sewing basket
+    "sketch": (56, 48, 24, 32),     # pinned to the mannequin
+    "photo":  (168, 48, 24, 24),    # tucked in the mirror frame
+    "wool":   (224, 96, 24, 24),    # on top of the sewing basket
 }
 
 # The story department: the storyboard wall and its four panels.
@@ -20,7 +20,7 @@ CLOSE_W, CLOSE_H = 120, 68
 CLOSE_AT = [(36, 2), (164, 2), (36, 74), (164, 74)]
 
 # The screening room: the screen on the wall, and the picture filling the view.
-SCREEN = (64, 16, 128, 72)
+SCREEN = (88, 24, 96, 56)       # inside the white of the painted screen
 BIG = (32, 0, 256, 144)           # 16:9 in the middle of the picture, black either side
 STILLS = 8
 
@@ -33,9 +33,10 @@ SCREEN_FILM = 48                  # the last 48 room slots (80-127), plus 160-19
 
 # Walk boxes: the open floor along the front of each room.
 BOXES = {
-    "wardrobe":  [{"name": "floor", "pts": [(24, 112), (304, 112), (304, 140), (24, 140)]}],
+    "wardrobe":  [{"name": "floor", "pts": [(24, 120), (304, 120), (304, 140), (24, 140)]}],
     "story":     [{"name": "floor", "pts": [(16, 112), (304, 112), (304, 140), (16, 140)]}],
-    "screening": [{"name": "floor", "pts": [(16, 112), (304, 112), (304, 140), (16, 140)]}],
+    # stops short of the projector, which stands on the floor
+    "screening": [{"name": "floor", "pts": [(16, 116), (224, 116), (224, 140), (16, 140)]}],
 }
 # Where the assistant stands in the preview pictures
 STAND = {"wardrobe": (150, 128), "story": (60, 126), "screening": (60, 126)}
