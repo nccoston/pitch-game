@@ -88,7 +88,9 @@ def listing(folder):
 listing(os.path.join(web, "data"))
 
 clip = os.path.join(root, "pack", pack, m.get("clip") or "")
-if os.path.isfile(clip):
+# The game plays the stills, not the clip, so the clip stays out of the web
+# folder (it also carries the maker's content credentials).
+if os.path.isfile(clip) and os.environ.get("WEB_CLIP"):
     shutil.copy(clip, os.path.join(web, "clip.mp4"))
 
 big = '[{url:"scummvm.wasm",size:%d},{url:"data/games/pitch/tentacle.001",size:%d}]' % (
