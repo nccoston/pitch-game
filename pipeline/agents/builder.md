@@ -17,3 +17,10 @@ You build one prospect's version and put it on a branch of the site repo.
    orchestrator through GitHub Desktop.
 
 Report the build output, the self-test lines and the commit.
+
+## Site branch
+
+Make the branch with `git worktree add --no-track -b pitch-<web> <path> origin/main`.
+Without --no-track the branch follows origin/main, and GitHub Desktop then
+offers "Push origin/main", which would put the version on the live site.
+Before pushing, Desktop's button must read "Publish branch".

@@ -40,3 +40,9 @@ letters, numbers or logos anywhere, even blurred. Then run
 `python3 pipeline/contact.py <slug>` to make `art/contact.png` for Gate 3.
 
 Write `prospects/<slug>/art/README.md`: each pick, its Magnific id, and why.
+
+## Retouching
+
+Any fix to a frame (a stray mark, a maker's name, a sign) happens before the
+clip is made from that frame and before the stills are cut from the clip.
+After a retouch, check the clip's frames and all eight stills at the same spot.
