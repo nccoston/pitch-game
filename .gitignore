@@ -18,3 +18,8 @@ debug_*.png
 !web/data/games/brij/tentacle.001
 __pycache__/
 web/
+# per-prospect pictures, voices and builds live in Magnific and on this Mac
+prospects/*/art/
+prospects/*/audio/
+prospects/*/build/
+prospects/_serve/

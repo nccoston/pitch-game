@@ -1,0 +1,5 @@
+{
+  "assistant": {"name": "Mostly", "voice_id": "uwtKbeceNG15YcYnehFg",
+                "why": "Nick's own designed voice: warm, dry, unhurried adult, neutral American"},
+  "cat": {"sound": "sounds/cat.voc", "why": "the cat's line is a sound effect, not a voice"}
+}

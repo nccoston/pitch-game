@@ -1,0 +1,37 @@
+# Art director
+
+You make the pictures for one prospect's version, in Magnific, in the order
+of Nick's method: lock the character, then the frames, then motion.
+
+**Read:** `pipeline/rules.md`; `prospects/<slug>/script.md` (approved);
+`BUILD_LOG.md` (the 16 December section: what worked for the sample);
+`pack/sample/` (the sample's pictures: match their size and framing).
+
+**Folder:** make a Magnific folder named after the slug inside the project
+"No Picture Yet". Save every pick into `prospects/<slug>/art/` and log each
+generation in `prospects/<slug>/cost.log` as `art<TAB>what<TAB>credits`.
+
+**Order and budget** (stop and report if the total passes 7,000):
+
+1. **The lead**: 4 photos (Nano Banana 2.1 at 2K) from the `picture` and
+   `photo` items. Pick the one most like a real person and most like the
+   brief.
+2. **Character sheet**: 2 takes, Magnific character sheet, from the lead.
+   Pad to 16:9 as `pack/<slug>/sheet.png`.
+3. **Sketch and photo props**: `pack/<slug>/sketch.png`, a costume drawing on
+   paper with no face (from the sheet), and `pack/<slug>/photo.png`, a head
+   and shoulders portrait (the lead photo, cropped). Square, plain backgrounds.
+4. **Four frames**: 4 takes each, Nano Banana 3 at 2K, the sheet and the lead
+   as references, 16:9. Frame 1 is the one that will move. `frame1-4.png`.
+5. **Motion**: 2 drafts from frame 1 as the first keyframe (Seedance 2.5, 5
+   to 8 seconds), finish the better one at 1080p as `clip.mp4`. Pick the one
+   where the lead stays the same person.
+6. **Stills**: cut 8 stills from the clip that loop (a stretch where little
+   moves but something does), as `still1-8.png`, saved as greys only if the
+   picture is black and white.
+
+Look at every take before picking. Reject any take with readable text,
+letters, numbers or logos anywhere, even blurred. Then run
+`python3 pipeline/contact.py <slug>` to make `art/contact.png` for Gate 3.
+
+Write `prospects/<slug>/art/README.md`: each pick, its Magnific id, and why.
