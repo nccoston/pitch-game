@@ -173,3 +173,22 @@ session.
 - A dry run goes from prospect to local playable link with only the four gates.
 - Your time is 15 minutes or less.
 - QA catches the planted sign.
+
+## 7. Moving to work accounts
+
+Everything runs on Nick's personal accounts for now. Each piece and what
+changes when he moves to Magnific's tools:
+
+| Piece | Tied to today | At work |
+| --- | --- | --- |
+| The game and pipeline | private repo `nccoston/pitch-game` | push the same repo to a work GitHub (one command) or transfer it |
+| Claude Code and `/new-prospect` | personal Claude account; the command is one file, `~/.claude/skills/new-prospect/SKILL.md` | copy that file to the work machine; nothing else is account-bound |
+| Art | Magnific personal (Plus), project "No Picture Yet" | connect the work Magnific account; set `pipeline/budget.json` to `"full"`. The fixed art (rooms, cat, assistant, icons) is already in the repo as files, so nothing has to be fetched from the personal account |
+| Voice | ElevenLabs personal; the "Mostly" voice exists only there (`pipeline/voices.json`) | either design a new assistant voice on the work account and re-voice the 87 base lines once (about 3,300 characters), or drop ElevenLabs and use Magnific's own text-to-speech, so there is one account fewer. The base lines already voiced stay usable as files |
+| Deploy | branch on Nick's site repo, pushed through GitHub Desktop | a folder on Magnific's own web hosting; only the deploy step changes (see the Builder brief) |
+| This Mac | ScummC built in `~/scumm/scummc`; the packed browser engine borrowed from `~/scumm/brij/web` | a setup script for a new machine: build ScummC, and keep the packed engine (about 15 MB) in the repo instead of borrowing it from Brij |
+| Prospect notes | `prospects/` in the repo | wherever the work's sales records live, if they want them there |
+
+The one thing to settle with Magnific before moving: whether the game engine's
+licence (ScummVM is GPL) is fine for their legal team in a sales asset. The
+game's own art, words and code are Nick's.
