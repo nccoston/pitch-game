@@ -37,6 +37,8 @@ cp "$ENGINE/doc/COPYING" "$ENGINE/doc/COPYRIGHT" "$ENGINE/doc/AUTHORS" "$WEB/doc
 
 # The game.
 cp "$ROOT/tentacle.000" "$ROOT/tentacle.001" "$WEB/data/games/pitch/"
+# The voices, if this version has any (prospect builds; see pipeline/).
+if [ -f "$ROOT/tentacle.sou" ]; then cp "$ROOT/tentacle.sou" "$WEB/data/games/pitch/"; fi
 
 # ScummVM's settings for a first-time visitor.
 cat > "$WEB/scummvm.ini" <<'INI'

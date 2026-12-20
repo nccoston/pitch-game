@@ -18,9 +18,14 @@ generation in `prospects/<slug>/cost.log` as `art<TAB>what<TAB>credits`.
    brief.
 2. **Character sheet**: 2 takes, Magnific character sheet, from the lead.
    Pad to 16:9 as `pack/<slug>/sheet.png`.
-3. **Sketch and photo props**: `pack/<slug>/sketch.png`, a costume drawing on
-   paper with no face (from the sheet), and `pack/<slug>/photo.png`, a head
-   and shoulders portrait (the lead photo, cropped). Square, plain backgrounds.
+3. **Sketch and photo props**: `pack/<slug>/props.png`, one picture on pure
+   green (#00FF00) with exactly two things, left to right, well apart: the
+   costume sketch pinned to a sheet of paper (pencil and wash, the costume
+   from the sheet on a figure with no face, no writing), and the publicity
+   photo (a print with a white border, head and shoulders of the lead). Copy
+   the look of `paintings/icons_sheet.png` (use it as a reference image) on
+   GPT 2.6, 1536 x 768, 2 takes. Also save the lead photo you picked in step 1
+   as `prospects/<slug>/art/lead.png`.
 4. **Four frames**: 4 takes each, Nano Banana 3 at 2K, the sheet and the lead
    as references, 16:9. Frame 1 is the one that will move. `frame1-4.png`.
 5. **Motion**: 2 drafts from frame 1 as the first keyframe (Seedance 2.5, 5

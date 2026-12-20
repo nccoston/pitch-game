@@ -23,3 +23,7 @@ prospects/*/art/
 prospects/*/audio/
 prospects/*/build/
 prospects/_serve/
+# prospects' pictures and clips live in Magnific and on this Mac; only the words are kept
+pack/*/*
+!pack/sample/*
+!pack/*/manifest.json

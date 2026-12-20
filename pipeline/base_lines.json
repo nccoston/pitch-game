@@ -1,0 +1,524 @@
+[
+ {
+  "id": "WAR-002",
+  "speaker": "ASSISTANT",
+  "text": "The wardrobe mannequin. They pin their notes to it.",
+  "where": "Look at: mannequin"
+ },
+ {
+  "id": "WAR-003",
+  "speaker": "ASSISTANT",
+  "text": "Wardrobe would have my job.",
+  "where": "Pick up / Push / Pull: mannequin"
+ },
+ {
+  "id": "WAR-005",
+  "speaker": "ASSISTANT",
+  "text": "A costume sketch for the new picture. No face on it yet.",
+  "where": "Look at: costume sketch"
+ },
+ {
+  "id": "WAR-006",
+  "speaker": "ASSISTANT",
+  "text": "The costume sketch. That's what they wear.",
+  "where": "Pick up / Use / Pull / Walk to: costume sketch"
+ },
+ {
+  "id": "WAR-008",
+  "speaker": "ASSISTANT",
+  "text": "Costumes for pictures that have already been made.",
+  "where": "Look at: costume rack"
+ },
+ {
+  "id": "WAR-009",
+  "speaker": "ASSISTANT",
+  "text": "None of these is the one I need.",
+  "where": "Pick up: costume rack"
+ },
+ {
+  "id": "WAR-011",
+  "speaker": "ASSISTANT",
+  "text": "A junior assistant with until nine in the morning.",
+  "where": "Look at: mirror"
+ },
+ {
+  "id": "WAR-013",
+  "speaker": "ASSISTANT",
+  "text": "A publicity photo, tucked into the mirror frame.",
+  "where": "Look at: publicity photo"
+ },
+ {
+  "id": "WAR-014",
+  "speaker": "ASSISTANT",
+  "text": "The publicity photo. That's who they are.",
+  "where": "Pick up / Use / Pull / Walk to: publicity photo"
+ },
+ {
+  "id": "WAR-016",
+  "speaker": "ASSISTANT",
+  "text": "A ball of red wool.",
+  "where": "Look at: ball of wool"
+ },
+ {
+  "id": "WAR-017",
+  "speaker": "ASSISTANT",
+  "text": "Nobody will miss one ball of wool.",
+  "where": "Pick up / Use / Pull / Walk to: ball of wool"
+ },
+ {
+  "id": "WAR-019",
+  "speaker": "ASSISTANT",
+  "text": "The sewing basket. Pins and thread.",
+  "where": "Look at: sewing basket"
+ },
+ {
+  "id": "WAR-020",
+  "speaker": "ASSISTANT",
+  "text": "The sewing basket. Pins, thread, and a ball of wool.",
+  "where": "Look at: sewing basket"
+ },
+ {
+  "id": "WAR-021",
+  "speaker": "ASSISTANT",
+  "text": "I only need what's on top.",
+  "where": "Open / Pick up: sewing basket"
+ },
+ {
+  "id": "WAR-023",
+  "speaker": "ASSISTANT",
+  "text": "The story department is through there.",
+  "where": "Look at: story department"
+ },
+ {
+  "id": "WAR-024",
+  "speaker": "ASSISTANT",
+  "text": "The studio lot. Midnight, 1936.",
+  "where": "arriving"
+ },
+ {
+  "id": "WAR-025",
+  "speaker": "ASSISTANT",
+  "text": "The boss wants to see the new picture at nine in the morning.",
+  "where": "arriving"
+ },
+ {
+  "id": "WAR-026",
+  "speaker": "ASSISTANT",
+  "text": "There is no new picture.",
+  "where": "arriving"
+ },
+ {
+  "id": "WAR-027",
+  "speaker": "ASSISTANT",
+  "text": "Characters first. Wardrobe is the place to start.",
+  "where": "arriving"
+ },
+ {
+  "id": "STO-002",
+  "speaker": "ASSISTANT",
+  "text": "Back to the wardrobe department.",
+  "where": "Look at: wardrobe"
+ },
+ {
+  "id": "STO-004",
+  "speaker": "ASSISTANT",
+  "text": "One cat, moved. The table is clear.",
+  "where": "scene: catLeaves"
+ },
+ {
+  "id": "STO-006",
+  "speaker": "ASSISTANT",
+  "text": "The studio cat, asleep on the storyboard table.",
+  "where": "Look at: studio cat"
+ },
+ {
+  "id": "STO-007",
+  "speaker": "ASSISTANT",
+  "text": "Excuse me. I need the table.",
+  "where": "Talk to: studio cat"
+ },
+ {
+  "id": "STO-009",
+  "speaker": "ASSISTANT",
+  "text": "It has claws, and I have until nine.",
+  "where": "Pick up / Push / Pull: studio cat"
+ },
+ {
+  "id": "STO-010",
+  "speaker": "ASSISTANT",
+  "text": "The cat isn't interested in that.",
+  "where": "Give something to: studio cat"
+ },
+ {
+  "id": "STO-011",
+  "speaker": "ASSISTANT",
+  "text": "With the character settled, the frames come easily.",
+  "where": "scene: fillWall"
+ },
+ {
+  "id": "STO-013",
+  "speaker": "ASSISTANT",
+  "text": "Four empty panels again. The frames are in my pocket.",
+  "where": "Look at: storyboard wall"
+ },
+ {
+  "id": "STO-014",
+  "speaker": "ASSISTANT",
+  "text": "Four frames, and the same face in every one.",
+  "where": "Look at: storyboard wall"
+ },
+ {
+  "id": "STO-015",
+  "speaker": "ASSISTANT",
+  "text": "The storyboard wall. Four empty panels and no picture.",
+  "where": "Look at: storyboard wall"
+ },
+ {
+  "id": "STO-016",
+  "speaker": "ASSISTANT",
+  "text": "I can't reach the wall. The cat is asleep on the table in front of it.",
+  "where": "Use something with: storyboard wall"
+ },
+ {
+  "id": "STO-017",
+  "speaker": "ASSISTANT",
+  "text": "Half a character. The wall needs the whole one.",
+  "where": "Use something with: storyboard wall"
+ },
+ {
+  "id": "STO-018",
+  "speaker": "ASSISTANT",
+  "text": "That doesn't belong on the storyboard.",
+  "where": "Use something with: storyboard wall"
+ },
+ {
+  "id": "STO-019",
+  "speaker": "ASSISTANT",
+  "text": "Four frames. Now they need to move.",
+  "where": "Pick up / Use / Walk to: storyboard wall"
+ },
+ {
+  "id": "STO-020",
+  "speaker": "ASSISTANT",
+  "text": "I have what I need from it.",
+  "where": "Pick up / Use / Walk to: storyboard wall"
+ },
+ {
+  "id": "STO-021",
+  "speaker": "ASSISTANT",
+  "text": "There's nothing on it to take.",
+  "where": "Pick up / Use / Walk to: storyboard wall"
+ },
+ {
+  "id": "STO-023",
+  "speaker": "ASSISTANT",
+  "text": "The storyboard table. Pencils, and some cat hair.",
+  "where": "Look at: table"
+ },
+ {
+  "id": "STO-024",
+  "speaker": "ASSISTANT",
+  "text": "The storyboard table. Pencils, and one cat.",
+  "where": "Look at: table"
+ },
+ {
+  "id": "STO-026",
+  "speaker": "ASSISTANT",
+  "text": "The screening room is through there.",
+  "where": "Look at: screening room"
+ },
+ {
+  "id": "SCR-002",
+  "speaker": "ASSISTANT",
+  "text": "Back to the story department.",
+  "where": "Look at: story department"
+ },
+ {
+  "id": "SCR-004",
+  "speaker": "ASSISTANT",
+  "text": "A blank screen. The boss will be sitting in front of it at nine.",
+  "where": "Look at: screen"
+ },
+ {
+  "id": "SCR-005",
+  "speaker": "ASSISTANT",
+  "text": "That goes in the projector, not on the screen.",
+  "where": "Use something with: screen"
+ },
+ {
+  "id": "SCR-007",
+  "speaker": "ASSISTANT",
+  "text": "The front row. The middle seat is the boss's.",
+  "where": "Look at: seats"
+ },
+ {
+  "id": "SCR-008",
+  "speaker": "ASSISTANT",
+  "text": "Frames in the gate. Lights down.",
+  "where": "scene: show"
+ },
+ {
+  "id": "SCR-009",
+  "speaker": "ASSISTANT",
+  "text": "Characters, then frames, then motion.",
+  "where": "scene: show"
+ },
+ {
+  "id": "SCR-010",
+  "speaker": "ASSISTANT",
+  "text": "And it isn't even one o'clock.",
+  "where": "scene: show"
+ },
+ {
+  "id": "SCR-012",
+  "speaker": "ASSISTANT",
+  "text": "The projector. Warm, and empty.",
+  "where": "Look at: projector"
+ },
+ {
+  "id": "SCR-013",
+  "speaker": "ASSISTANT",
+  "text": "One still picture of one person. The projector wants frames.",
+  "where": "Use something with: projector"
+ },
+ {
+  "id": "SCR-014",
+  "speaker": "ASSISTANT",
+  "text": "That won't go through the gate.",
+  "where": "Use something with: projector"
+ },
+ {
+  "id": "SCR-015",
+  "speaker": "ASSISTANT",
+  "text": "It has nothing to show. It needs frames.",
+  "where": "Use / Open / Push / Pull: projector"
+ },
+ {
+  "id": "INV-001",
+  "speaker": "ASSISTANT",
+  "text": "What they wear, and who they are. That's a character sheet.",
+  "where": "scene: combine"
+ },
+ {
+  "id": "INV-002",
+  "speaker": "ASSISTANT",
+  "text": "Now the story department can draw the same person twice.",
+  "where": "scene: combine"
+ },
+ {
+  "id": "INV-004",
+  "speaker": "ASSISTANT",
+  "text": "A costume sketch. Clothes, and no face.",
+  "where": "Look at: costume sketch"
+ },
+ {
+  "id": "INV-005",
+  "speaker": "ASSISTANT",
+  "text": "Those two don't go together.",
+  "where": "Use something with: costume sketch"
+ },
+ {
+  "id": "INV-007",
+  "speaker": "ASSISTANT",
+  "text": "A publicity photo. A face, and nothing to wear.",
+  "where": "Look at: publicity photo"
+ },
+ {
+  "id": "INV-008",
+  "speaker": "ASSISTANT",
+  "text": "Those two don't go together.",
+  "where": "Use something with: publicity photo"
+ },
+ {
+  "id": "INV-010",
+  "speaker": "ASSISTANT",
+  "text": "A ball of red wool from the sewing basket.",
+  "where": "Look at: ball of wool"
+ },
+ {
+  "id": "GEN-001",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "Wardrobe pinned a costume sketch to the mannequin.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-002",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "There was a publicity photo tucked in the wardrobe mirror.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-003",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "A sketch and a face. Put together, they'd make a character.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-004",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "The cat won't move for me. There's wool in the sewing basket.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-005",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "The cat is on the storyboard table. It likes wool.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-006",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "The storyboard wall is empty. It needs a character.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-007",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "The frames are up on the storyboard wall. I should take them down.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-008",
+  "speaker": "HINT (the assistant, after twenty seconds stuck)",
+  "text": "Frames, then motion. The projector is in the screening room.",
+  "where": "scene: hint"
+ },
+ {
+  "id": "GEN-009",
+  "speaker": "ASSISTANT",
+  "text": "I don't think they'd appreciate that.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-010",
+  "speaker": "ASSISTANT",
+  "text": "I don't need that.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-011",
+  "speaker": "ASSISTANT",
+  "text": "I can't use a person.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-012",
+  "speaker": "ASSISTANT",
+  "text": "That wouldn't help either of us.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-013",
+  "speaker": "ASSISTANT",
+  "text": "That doesn't work.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-014",
+  "speaker": "ASSISTANT",
+  "text": "I don't know how to use that.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-015",
+  "speaker": "ASSISTANT",
+  "text": "I'd rather hold on to it.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-016",
+  "speaker": "ASSISTANT",
+  "text": "I can't give that away.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-017",
+  "speaker": "ASSISTANT",
+  "text": "Someone I haven't met yet.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-018",
+  "speaker": "ASSISTANT",
+  "text": "Nothing special about it.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-019",
+  "speaker": "ASSISTANT",
+  "text": "I'm not going to shove anybody.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-020",
+  "speaker": "ASSISTANT",
+  "text": "It won't budge.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-021",
+  "speaker": "ASSISTANT",
+  "text": "I'm not going to drag anybody.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-022",
+  "speaker": "ASSISTANT",
+  "text": "It won't move.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-023",
+  "speaker": "ASSISTANT",
+  "text": "People don't open.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-024",
+  "speaker": "ASSISTANT",
+  "text": "That doesn't open.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-025",
+  "speaker": "ASSISTANT",
+  "text": "It's already open.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-026",
+  "speaker": "ASSISTANT",
+  "text": "People don't close.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-027",
+  "speaker": "ASSISTANT",
+  "text": "That doesn't close.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-028",
+  "speaker": "ASSISTANT",
+  "text": "It's already closed.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-029",
+  "speaker": "ASSISTANT",
+  "text": "They don't seem to be listening.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-030",
+  "speaker": "ASSISTANT",
+  "text": "It doesn't answer.",
+  "where": "scene: defaultAction"
+ },
+ {
+  "id": "GEN-031",
+  "speaker": "ASSISTANT",
+  "text": "No.",
+  "where": "scene: defaultAction"
+ }
+]
