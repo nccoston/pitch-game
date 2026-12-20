@@ -36,10 +36,14 @@ def main(a):
         for d in ("art", "audio", "build"):
             os.makedirs(path(slug, d))
         now = time.strftime("%Y-%m-%d %H:%M")
+        # the link and branch use a random name, so the prospect's name is
+        # never in an address bar, a branch list or a server log
+        import secrets
+        web = "v-" + secrets.token_hex(4)
         st = {"slug": slug, "who": who, "context": ctx, "fictional": "--fictional" in a,
               "stage": "research", "started": now, "times": {"research": now},
-              "local_url": "http://localhost:8780/pitch/%s/" % slug,
-              "branch": "pitch-" + slug, "rounds": {}}
+              "web": web, "local_url": "http://localhost:8780/pitch/%s/" % web,
+              "branch": "pitch-" + web, "rounds": {}}
         save(slug, st)
         open(path(slug, "cost.log"), "w").write("stage\twhat\tcredits\n")
         print(slug)

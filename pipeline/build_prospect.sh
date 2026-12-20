@@ -41,7 +41,9 @@ rm -f *.roobj
 make tentacle
 ENGINE=${ENGINE:-$HOME/scumm/brij/web} sh tools/web.sh "$SLUG"
 mv web "$OUT/web"
+# the public folder name: state.json's "web" (random), else the slug
+WEBNAME=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('web') or sys.argv[2])" "$REPO/prospects/$SLUG/state.json" "$SLUG" 2>/dev/null || echo "$SLUG")
 mkdir -p "$REPO/prospects/_serve/pitch"
-ln -sfn "$OUT/web" "$REPO/prospects/_serve/pitch/$SLUG"
+ln -sfn "$OUT/web" "$REPO/prospects/_serve/pitch/$WEBNAME"
 grep -q 'name="robots" content="noindex' "$OUT/web/index.html" && echo "noindex: yes" || { echo "noindex: MISSING"; exit 1; }
-echo "built: $OUT/web  (local: http://localhost:8780/pitch/$SLUG/)"
+echo "built: $OUT/web  (local: http://localhost:8780/pitch/$WEBNAME/)"

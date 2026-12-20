@@ -772,7 +772,7 @@ room ResRoom {
         VAR_SAVE_MSG[0] = "Saving '%%s'";
         VAR_LOAD_MSG[0] = "Loading '%%s'";
 
-        VAR_MAIN_MENU_TITLE[0] = "The Night Before";
+        VAR_MAIN_MENU_TITLE[0] = "No Picture Yet";
         VAR_SAVE_MENU_TITLE[0] = "Save game";
         VAR_LOAD_MENU_TITLE[0] = "Load game";
 
