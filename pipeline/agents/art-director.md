@@ -11,7 +11,7 @@ of Nick's method: lock the character, then the frames, then motion.
 "No Picture Yet". Save every pick into `prospects/<slug>/art/` and log each
 generation in `prospects/<slug>/cost.log` as `art<TAB>what<TAB>credits`.
 
-**Order and budget** (stop and report if the total passes 7,000):
+**Order and budget.** Take the numbers of takes and the ceiling from `pipeline/budget.json` (the block named by `"mode"`); the counts below are the personal ones. Stop and report if the total passes the ceiling.
 
 1. **The lead**: 4 photos (Nano Banana 2.1 at 2K) from the `picture` and
    `photo` items. Pick the one most like a real person and most like the

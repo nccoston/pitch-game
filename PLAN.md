@@ -66,8 +66,13 @@ At the sample's cost, 10 prospects a week is about 150,000 credits a week, so
 the year's credits would last about 3 weeks. The clip is 83% of the cost. The
 plan below cuts each version to about **5,500 credits**: 2 clip drafts instead
 of 4, the best finished at 1080p, and 4 takes per frame instead of 6. That is
-about 55,000 a week, and the balance lasts about 8 weeks at that pace. You may
-want to decide on a bigger plan or top-ups before the real run starts.
+about 55,000 a week, and the balance lasts about 8 weeks at that pace.
+
+Nick, 19 December: once he works at Magnific he will have unlimited
+credits. So the trimmed settings are only for runs on his personal Plus
+account. The budget lives in `pipeline/budget.json`; on a work account,
+set `"mode": "full"` to go back to the sample's settings (4 clip drafts,
+6 takes per frame) and lift the per-version ceiling.
 
 ElevenLabs (Creator): 80,500 characters left this month. Voicing the whole
 script once is about 3,600 characters; each version adds about 300.

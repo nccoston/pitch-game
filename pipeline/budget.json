@@ -1,0 +1,6 @@
+{
+  "mode": "personal",
+  "personal": {"ceiling": 12000, "lead_photos": 4, "sheet_takes": 2, "frame_takes": 4, "clip_drafts": 2},
+  "full":     {"ceiling": null,  "lead_photos": 6, "sheet_takes": 4, "frame_takes": 6, "clip_drafts": 4},
+  "note": "personal = Nick's own Plus account. full = a Magnific work account with unlimited credits."
+}

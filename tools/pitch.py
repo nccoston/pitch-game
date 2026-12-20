@@ -11,7 +11,9 @@ Fixed in every version (paintings/):
     wardrobe.png, wardrobe_empty.png, story.png, screening.png, endcard.png
     cat_sheet.png, icons_sheet.png, assistant_sheet.png, assistant_act.png
 Swapped for each prospect (pack/<name>/, see NEW_PROSPECT.md):
-    manifest.json, sheet.png, frame1-4.png, still1-8.png
+    manifest.json, sheet.png, frame1-4.png, still1-8.png, and props.png
+    (this version's costume sketch and publicity photo; without it the
+    sample's, painted into wardrobe.png, are used)
 
 Palette contract, as in Brij: 0 black; 1-15 interface; 16-127 the room;
 128-159 inventory icons; 160-191 the room's local character (the cat, in the
@@ -132,15 +134,57 @@ def build_assistant():
     pal, canvases = quantise_frames(frames)
     return write_costume_frames("assistant", pal, canvases), canvases
 
+# Where this version's sketch and photo go in the wardrobe, when the pack has
+# them: centre (x, y) and height in room pixels, matching the sample's painting.
+PROP_AT = {"sketch": (67, 65, 24), "photo": (178, 59, 14)}
+
+def pack_props(pack):
+    """pack/<name>/props.png: the costume sketch and the publicity photo, left
+    to right, on pure green (like paintings/icons_sheet.png). None if absent."""
+    path = os.path.join(pack, "props.png")
+    if not os.path.isfile(path):
+        return None
+    rows = decode(path)
+    grid, mask = find_figures(rows)
+    assert [len(r) for r in grid] == [2], "props.png: expected one row of 2 (sketch, photo), got %s" % [len(r) for r in grid]
+    return rows, mask, grid[0]
+
+def wardrobe_with_props(pack):
+    """The wardrobe painted with this version's sketch and photo: the bare
+    room, the sample's wool, and the two props made small and set in place."""
+    full = [list(r) for r in picture(os.path.join(P, "wardrobe_empty.png"), ROOM_W, ROOM_H)]
+    sample = picture(os.path.join(P, "wardrobe.png"), ROOM_W, ROOM_H)
+    x, y, w, h = L.WARDROBE_ITEMS["wool"]
+    for yy in range(y, y + h):
+        full[yy][x:x + w] = sample[yy][x:x + w]
+    rows, mask, boxes = pack_props(pack)
+    for name, box in zip(("sketch", "photo"), boxes):
+        cx, cy, ht = PROP_AT[name]
+        bw, bh = box[2] - box[0], box[3] - box[1]
+        scale = ht / bh
+        cw, ch = max(1, int(bw * scale + 0.5)), ht
+        f = shrink(rows, mask, box, scale, cw, ch, anchor="centre")
+        for yy in range(ch):
+            for xx in range(cw):
+                if f[yy][xx] is not None:
+                    full[cy - ch // 2 + yy][cx - cw // 2 + xx] = f[yy][xx]
+    return full
+
 def build_icons(pack):
     frames = {}
     rows = decode(os.path.join(P, "icons_sheet.png"))
     grid, mask = find_figures(rows)
     assert [len(r) for r in grid] == [3], "icons sheet: expected one row of 3, got %s" % [len(r) for r in grid]
-    for name, box in zip(("sketch", "photo", "wool"), grid[0]):
+    sources = [(rows, mask, name, box) for name, box in zip(("sketch", "photo", "wool"), grid[0])]
+    props = pack_props(pack)
+    if props:
+        # this version's own sketch and photo, in place of the sample's
+        prow, pmask, pboxes = props
+        sources = [(prow, pmask, "sketch", pboxes[0]), (prow, pmask, "photo", pboxes[1]), sources[2]]
+    for srows, smask, name, box in sources:
         bw, bh = box[2] - box[0], box[3] - box[1]
         scale = min((ICON_W - 6) / bw, (ICON_H - 5) / bh)
-        f = shrink(rows, mask, box, scale, ICON_W, ICON_H, anchor="centre")
+        f = shrink(srows, smask, box, scale, ICON_W, ICON_H, anchor="centre")
         pad = (ICON_H - int(bh * scale)) // 2
         frames[name] = f[pad:] + [[None] * ICON_W for _ in range(pad)]
     # The character sheet and the frames are this version's own pictures, made small.
@@ -188,11 +232,11 @@ def film_palette(paths, w, h, n):
     return pal + [pal[-1]] * (n - len(pal))
 
 # --------------------------------------------------------------------------
-def build_wardrobe(fixed):
+def build_wardrobe(fixed, pack):
     """The room is the painting; each thing that can be taken is an object cut
     from it, and under the object the room shows the painting with the things
     gone (wardrobe_empty.png). So only those three rectangles ever change."""
-    full = picture(os.path.join(P, "wardrobe.png"), ROOM_W, ROOM_H)
+    full = wardrobe_with_props(pack) if pack_props(pack) else picture(os.path.join(P, "wardrobe.png"), ROOM_W, ROOM_H)
     bare = picture(os.path.join(P, "wardrobe_empty.png"), ROOM_W, ROOM_H)
     extra = []
     for box in L.WARDROBE_ITEMS.values():
@@ -326,7 +370,7 @@ def main():
 
     ego = ego_frames["stand_S"]
 
-    for rname, built in (("wardrobe", build_wardrobe(fixed)),
+    for rname, built in (("wardrobe", build_wardrobe(fixed, pack)),
                          ("story", build_story(fixed, pack, cat_pal)),
                          ("screening", build_screening(fixed, pack)),
                          ("endcard", build_endcard(fixed, manifest))):

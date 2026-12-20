@@ -3,13 +3,16 @@
   "who": "Prospect Zero / Prospect Zero Pictures (invented) / head of development",
   "context": "An invented small indie studio that makes quiet, eerie folk-horror films shot in coastal towns. Their head of development says they care about mood over effects, and they work on tight schedules with small crews.",
   "fictional": true,
-  "stage": "gate1",
+  "stage": "gate2",
   "started": "2026-12-19 17:23",
   "times": {
     "research": "2026-12-19 17:23",
-    "gate1": "2026-12-19 17:25"
+    "gate1": "2026-12-19 17:25",
+    "write": "2026-12-19 17:26",
+    "gate2": "2026-12-19 17:27"
   },
   "local_url": "http://localhost:8780/pitch/prospect-zero/",
   "branch": "pitch-prospect-zero",
-  "rounds": {}
+  "rounds": {},
+  "gate1": "A. Daylight on the shingle, as written"
 }
