@@ -3,16 +3,72 @@
   "who": "Prospect Zero / Prospect Zero Pictures (invented) / head of development",
   "context": "An invented small indie studio that makes quiet, eerie folk-horror films shot in coastal towns. Their head of development says they care about mood over effects, and they work on tight schedules with small crews.",
   "fictional": true,
-  "stage": "gate2",
+  "stage": "done",
   "started": "2026-12-19 17:23",
   "times": {
     "research": "2026-12-19 17:23",
     "gate1": "2026-12-19 17:25",
-    "write": "2026-12-19 17:26",
-    "gate2": "2026-12-19 17:27"
+    "write": "2026-12-19 17:30",
+    "gate2": "2026-12-19 17:30",
+    "art": "2026-12-19 17:31",
+    "gate3": "2026-12-19 17:43",
+    "build": "2026-12-19 17:51",
+    "qa": "2026-12-19 17:52",
+    "gate4": "2026-12-19 22:44",
+    "done": "2026-12-21 17:14"
   },
-  "local_url": "http://localhost:8780/pitch/prospect-zero/",
-  "branch": "pitch-prospect-zero",
-  "rounds": {},
-  "gate1": "A. Daylight on the shingle, as written"
+  "local_url": "http://localhost:8780/pitch/v-4d1ac0fd/",
+  "branch": "pitch-v-4d1ac0fd",
+  "rounds": {
+    "gate2": [
+      {
+        "round": 1,
+        "denied": [
+          2,
+          3,
+          4
+        ],
+        "note": "do not make sense to me. they read very AI"
+      }
+    ],
+    "qa": [
+      {
+        "round": 1,
+        "failed": [
+          "frame3: BEACH CLOSED (planted on purpose)",
+          "frame1: maker lettering on boot (real)"
+        ],
+        "fixed": "sign removed; boot retouched by hand; menu title fixed; random link name"
+      },
+      {
+        "round": 2,
+        "failed": [
+          "stills 1-8 and clip: same boot lettering, cut before the frame 1 retouch"
+        ],
+        "fixed": "stills retouched by hand; clip no longer copied to the web folder"
+      }
+    ]
+  },
+  "gate1": "A. Daylight on the shingle, as written",
+  "gate2": {
+    "approved": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "round": 2,
+    "lines": {
+      "look_sheet": "So that's who mends the nets.",
+      "look_frames": "Why is she the only one looking this way?",
+      "look_screen": "It moves. Did she just look at me?"
+    }
+  },
+  "gate3": "approved as made",
+  "web": "v-4d1ac0fd",
+  "gate4": "passed"
 }
