@@ -4,9 +4,9 @@
   "page_description": "A three-minute point-and-click game. Midnight on a studio lot, 1936, and a horror picture set on a sunlit beach.",
   "picture": "A folk-horror picture in bleached summer daylight on a shingle beach, led by a net-mender in her sixties with a long grey plait.",
   "lines": {
-    "look_sheet": "The old net-mender. An oilskin apron, and now a face.",
-    "look_frames": "A beach in broad daylight. Everyone faces the sea except her.",
-    "look_screen": "It moves. A cloud's shadow crosses the stones, and she looks up."
+    "look_sheet": "So that's who mends the nets.",
+    "look_frames": "Why is she the only one looking this way?",
+    "look_screen": "It moves. Did she just look at me?"
   },
   "end_card": [
     "Characters, then frames, then motion.",
