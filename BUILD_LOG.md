@@ -172,3 +172,15 @@ levels were not measured in the game itself.
 
 Balance after: 569,417. The account went down by 6,660 over the same time; the
 other 480 is not from anything listed here.
+
+## 2026-12-26: the cat gets down properly
+
+The cat left the table backwards: it walked straight from the table to the
+floor, which the engine counts as walking south, and only a west-facing
+costume is mirrored. It now walks to the end of the table, jumps, lands and
+leaves. The four jump poses are made by `tools/pitch.py` from the cat sheet's
+own walking pictures. Magnific credits: 0.
+
+The live site's copy was updated by swapping only the cat's script and costume
+into the built game, so its voices and pictures are byte for byte the approved
+ones. Self-play reaches `TEST end card: PASS`.
