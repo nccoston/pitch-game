@@ -197,3 +197,9 @@ with motion turned off, the scene still works. Magnific credits: 0.
 
 nick-coston.com goes back to the sample (the noir detective, no voices). It
 had been showing the prospect-zero test version by mistake.
+
+## 2026-12-26: the real film, plainly
+
+Nick didn't like the film bursting out of the little screen, so the light
+effects are gone. The pixel ending plays as it did before; then the window
+fades to black and the clip plays full size, and the game's last lines follow.
