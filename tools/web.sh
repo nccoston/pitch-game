@@ -88,15 +88,16 @@ def listing(folder):
 listing(os.path.join(web, "data"))
 
 clip = os.path.join(root, "pack", pack, m.get("clip") or "")
-# The game plays the stills, not the clip, so the clip stays out of the web
-# folder (it also carries the maker's content credentials).
-if os.path.isfile(clip) and os.environ.get("WEB_CLIP"):
+# The page plays the clip for reveal two (web-src/film.js). A version without
+# one falls back to the stills. The file keeps the maker's content credentials.
+if os.path.isfile(clip):
     shutil.copy(clip, os.path.join(web, "clip.mp4"))
 
 big = '[{url:"scummvm.wasm",size:%d},{url:"data/games/pitch/tentacle.001",size:%d}]' % (
     os.path.getsize(os.path.join(web, "scummvm.wasm")),
     os.path.getsize(os.path.join(web, "data/games/pitch/tentacle.001")))
 esc = lambda s: s.replace("[PLACEHOLDER]", "").strip().replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+shutil.copy(os.path.join(root, "web-src", "film.js"), web)
 page = open(os.path.join(root, "web-src", "index.html")).read()
 page = (page.replace("__BIG_FILES__", big).replace("__SCUMMVM_TAG__", tag)
             .replace("__PAGE_TITLE__", esc(m["page_title"]))

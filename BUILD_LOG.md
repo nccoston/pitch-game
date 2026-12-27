@@ -184,3 +184,16 @@ own walking pictures. Magnific credits: 0.
 The live site's copy was updated by swapping only the cat's script and costume
 into the built game, so its voices and pictures are byte for byte the approved
 ones. Self-play reaches `TEST end card: PASS`.
+
+## 2026-12-26: the film comes out of the screen
+
+Nick's idea, after Last Action Hero. When the projector runs, the clip itself
+swells out of the little screen in the game's own big pixels, sharpens as it
+grows, burns out white and lands full size over the whole window
+(`web-src/film.js`). The game says "FILM start" and "FILM end"; the page plays
+`pack/<name>/clip.mp4` and presses Escape for the game when it is over, because
+the game's clock runs at a different speed on every machine. With no clip, or
+with motion turned off, the scene still works. Magnific credits: 0.
+
+nick-coston.com goes back to the sample (the noir detective, no voices). It
+had been showing the prospect-zero test version by mistake.
