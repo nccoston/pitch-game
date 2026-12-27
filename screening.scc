@@ -3,8 +3,8 @@
  * lights come up, and the end card follows.
  *
  * The engine cannot play video, so the screen is an object with one picture
- * for each of eight stills from the clip, shown in turn. The clip itself is
- * on the page under the game. */
+ * for each of eight stills from the clip, shown in turn. The page around the
+ * game plays the clip itself for reveal two. */
 
 #include <scummVars6.s>
 #include "common.sch"
@@ -154,9 +154,16 @@ room Screening {
                     delay(STILL_TICKS);
                 }
                 waitForMessage();
-                // reveal two
+                // reveal two. The page listens for this line (web-src/index.html)
+                // and brings the clip itself out of the little screen, over the
+                // whole window. Where it can't, the pixels below are the reveal.
+                dbgPrint("FILM start");
+                for(n = 0 ; n < 11 ; n++) {
+                    setObjectState(screen, 1 + (n & 7));
+                    delay(STILL_TICKS);
+                }
                 putActorAt(VAR_EGO, 0, 0, 0);
-                for(n = 0 ; n < 40 ; n++) {
+                for(n = 0 ; n < 60 ; n++) {   // the page ends this when the clip does
                     setObjectState(bigscreen, 1 + (n & 7));
                     delay(STILL_TICKS);
                 }
@@ -175,6 +182,8 @@ room Screening {
         putActorAt(VAR_EGO, 128, 124, Screening);
         animateActor(VAR_EGO, FACE_SOUTH);
         ResRoom::overhead();
+        breakScript();
+        dbgPrint("FILM end");           // the page lets go once the screen is blank again
         lights(75, 255, 15);
         do breakScript() while(isScriptRunning(lights));
         cutscene(1) {
