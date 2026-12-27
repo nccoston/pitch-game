@@ -75,6 +75,10 @@ int *posed;
 // The cat's (costumes/cat.scost)
 #define CAT_SLEEP       6
 #define CAT_SIT         7
+#define CAT_CROUCH      8
+#define CAT_SPRING      9
+#define CAT_DROP        10
+#define CAT_LAND        11
 // animateActor numbers the engine gives a meaning to
 #define ANIM_WALK       2
 #define ANIM_STAND      252

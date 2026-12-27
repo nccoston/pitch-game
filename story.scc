@@ -67,9 +67,30 @@ room Story {
             actorSay(cat, "Mrrp?");
             waitForMessage();
             ResRoom::pose(cat, 0);
-            walkActorTo(cat, 110, 128);
+            // Along the table to its end, facing the way it is going. Walked
+            // straight to the floor it slid down backwards: the engine only
+            // mirrors a costume that faces west, not one walking south.
+            walkActorTo(cat, 110, 84);
             waitForActor(cat);
-            walkActorTo(cat, 4, 128);
+            ResRoom::pose(cat, CAT_CROUCH);
+            delay(16);
+            ResRoom::pose(cat, CAT_SPRING);
+            putActorAt(cat, 104, 80, Story);
+            delay(5);
+            putActorAt(cat, 98, 80, Story);
+            delay(4);
+            ResRoom::pose(cat, CAT_DROP);
+            putActorAt(cat, 93, 87, Story);
+            delay(4);
+            putActorAt(cat, 88, 97, Story);
+            delay(4);
+            putActorAt(cat, 84, 110, Story);
+            delay(4);
+            ResRoom::pose(cat, CAT_LAND);
+            putActorAt(cat, 80, 128, Story);
+            delay(10);
+            ResRoom::pose(cat, 0);
+            walkActorTo(cat, -26, 128);   // right out of the picture
             waitForActor(cat);
             putActorAt(cat, 0, 0, 0);
             actorObject[cat] = 0;

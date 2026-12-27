@@ -20,7 +20,7 @@ Palette contract, as in Brij: 0 black; 1-15 interface; 16-127 the room;
 story department); 224-255 the assistant. Where the film is shown, some room
 slots are set aside for it (see tools/layout.py).
 """
-import os, sys, json, struct
+import os, sys, json, math, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art
 from art import (decode, center_crop, resample, median_cut, dither, nearest, find_figures,
@@ -92,6 +92,29 @@ def write_text(cv, y, text, fg, edge):
                 cv.px(x0 + xx, y + yy, fg if v == 1 else edge)
 
 # --------------------------------------------------------------------------
+def tilted(rows, mask, box, degrees, squash=1.0):
+    """One figure off a sheet, turned nose-down by `degrees` and squashed a
+    little: the poses for the cat's jump, which the sheet doesn't have."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    a = math.radians(degrees); ca, sa = math.cos(a), math.sin(a)
+    n = int(math.hypot(w, h)) + 4
+    out = [[(0, 255, 0)] * n for _ in range(n)]
+    m = [[0] * n for _ in range(n)]
+    for y in range(n):
+        for x in range(n):
+            u, v = x - n / 2, y - n / 2
+            sx = int(x0 + w / 2 + u * ca + v * sa)
+            sy = int(y0 + h / 2 + (-u * sa + v * ca) / squash)
+            if x0 <= sx < x1 and y0 <= sy < y1 and mask[sy][sx]:
+                out[y][x] = rows[sy][sx]; m[y][x] = 1
+    ys = [y for y in range(n) if any(m[y])]
+    xs = [x for x in range(n) if any(m[y][x] for y in ys)]
+    return out, m, (xs[0], ys[0], xs[-1] + 1, ys[-1] + 1)
+
+# The cat's jump off the table: which walking picture, turned how far, how flat.
+CAT_JUMP = {"crouch": (3, 8, 0.84), "spring": (2, -14, 1.0), "drop": (0, 30, 1.0), "land": (3, 16, 0.88)}
+
 def build_cat():
     rows = decode(os.path.join(P, "cat_sheet.png"))
     grid, mask = find_figures(rows)
@@ -103,6 +126,16 @@ def build_cat():
     for i in range(4):
         frames["walk_%02d" % i] = shrink(rows, mask, grid[0][2 + i], scale, L.CAT_W, L.CAT_H, anchor="centre")
     pal, canvases = quantise_frames(frames)
+    # The jump borrows the colours the other pictures settled on.
+    for name, (i, degrees, squash) in CAT_JUMP.items():
+        r, m, box = tilted(rows, mask, grid[0][2 + i], degrees, squash)
+        px = shrink(r, m, box, scale, L.CAT_W, L.CAT_H, anchor="centre")
+        cv = Canvas(L.CAT_W, L.CAT_H, 0)
+        for y, line in enumerate(px):
+            for x, p in enumerate(line):
+                if p:
+                    cv.d[y][x] = 1 + nearest(pal, p, {})
+        canvases[name] = cv
     return write_costume_frames("cat", pal, canvases), canvases
 
 ASSISTANT_HEIGHT = 68              # pixels, standing: a grown-up, a little taller than Brij

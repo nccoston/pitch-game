@@ -9,6 +9,12 @@ picture sleep = { path = "../graphics/cat/sleep.bmp", position = { -24, -32 } };
 picture sit = { path = "../graphics/cat/sit.bmp", position = { -24, -32 } };
 picture walk = { glob = "../graphics/cat/walk_??.bmp", position = { -24, -32 } };
 
+// The jump down off the table.
+picture crouch = { path = "../graphics/cat/crouch.bmp", position = { -24, -32 } };
+picture spring = { path = "../graphics/cat/spring.bmp", position = { -24, -32 } };
+picture drop = { path = "../graphics/cat/drop.bmp", position = { -24, -32 } };
+picture land = { path = "../graphics/cat/land.bmp", position = { -24, -32 } };
+
 limb body;
 
 anim walk = {
@@ -24,3 +30,7 @@ anim talkStop = { E = { body(sit) }; W = { body(sit) }; S = { body(sit) }; N = {
 
 anim asleep @ 6 = { E = { body(sleep) }; W = { body(sleep) }; S = { body(sleep) }; N = { body(sleep) }; };
 anim sitUp @ 7 = { E = { body(sit) }; W = { body(sit) }; S = { body(sit) }; N = { body(sit) }; };
+anim gather @ 8 = { E = { body(crouch) }; W = { body(crouch) }; S = { body(crouch) }; N = { body(crouch) }; };
+anim leap @ 9 = { E = { body(spring) }; W = { body(spring) }; S = { body(spring) }; N = { body(spring) }; };
+anim fall @ 10 = { E = { body(drop) }; W = { body(drop) }; S = { body(drop) }; N = { body(drop) }; };
+anim touch @ 11 = { E = { body(land) }; W = { body(land) }; S = { body(land) }; N = { body(land) }; };
