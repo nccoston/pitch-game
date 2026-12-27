@@ -4,7 +4,7 @@
  *
  * The engine cannot play video, so the screen is an object with one picture
  * for each of eight stills from the clip, shown in turn. The page around the
- * game plays the clip itself for reveal two. */
+ * game plays the clip itself after reveal two. */
 
 #include <scummVars6.s>
 #include "common.sch"
@@ -154,16 +154,17 @@ room Screening {
                     delay(STILL_TICKS);
                 }
                 waitForMessage();
-                // reveal two. The page listens for this line (web-src/index.html)
-                // and brings the clip itself out of the little screen, over the
-                // whole window. Where it can't, the pixels below are the reveal.
-                dbgPrint("FILM start");
-                for(n = 0 ; n < 11 ; n++) {
-                    setObjectState(screen, 1 + (n & 7));
+                // reveal two: the picture fills the view
+                putActorAt(VAR_EGO, 0, 0, 0);
+                for(n = 0 ; n < 20 ; n++) {
+                    setObjectState(bigscreen, 1 + (n & 7));
                     delay(STILL_TICKS);
                 }
-                putActorAt(VAR_EGO, 0, 0, 0);
-                for(n = 0 ; n < 60 ; n++) {   // the page ends this when the clip does
+                // Then the real film. The page listens for this line, plays the
+                // clip over the whole window (web-src/film.js), and ends this
+                // loop when the clip does.
+                dbgPrint("FILM start");
+                for(n = 4 ; n < 80 ; n++) {
                     setObjectState(bigscreen, 1 + (n & 7));
                     delay(STILL_TICKS);
                 }

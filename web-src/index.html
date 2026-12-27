@@ -113,7 +113,7 @@
 
     #about a { color: #8fa3bf; }
 
-    /* The film, when it comes out of the little screen (film.js). */
+    /* The real film, after the pixel one (film.js). */
     #film {
       position: fixed;
       inset: 0;
@@ -125,15 +125,15 @@
       margin: 0;
       padding: 0;
       border: 0;
-      background: none;
+      background: #000;
       overflow: hidden;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.6s;
     }
-    #film.in { opacity: 1; transition: none; }
-    #film.in.calm { transition: opacity 0.6s; }
-    #film video, #film canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #film.in { opacity: 1; }
+    #film video { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s; }
+    #film.lit video { opacity: 1; }
   </style>
 </head>
 
