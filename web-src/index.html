@@ -42,6 +42,7 @@
       outline: none;
     }
 
+    #start:focus-visible { outline: 3px solid #e0a033; outline-offset: -8px; }
     #start {
       position: absolute;
       inset: 0;
@@ -80,6 +81,8 @@
     }
 
     #start.loading #go { visibility: hidden; }
+
+    #size { margin: -12px 0 0; font-size: 13px; color: #8fa3bf; }
 
     #meter {
       width: min(100%, 420px);
@@ -140,15 +143,16 @@
 <body>
   <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
 
-  <div id="start">
+  <div id="start" role="button" tabindex="0" aria-label="Load No Picture Yet">
     <img id="poster" src="title.png" width="320" height="120" alt="__PAGE_TITLE__">
     <p id="go">Click to load the game</p>
+    <p id="size">About 12 MB, downloaded once.</p>
     <div id="meter"><div id="fill"></div></div>
     <p id="status"></p>
     <p id="about">
       A three-minute game by <a href="/">Nick Coston</a>. Click a thing to take it; click something you are carrying, then where to use it. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>,
       which is free software
-      (<a href="doc/COPYING" target="_blank" rel="noopener">licence</a>,
+      (<a href="doc/COPYING" target="_blank" rel="noopener">license</a>,
       <a href="https://github.com/scummvm/scummvm/tree/__SCUMMVM_TAG__" target="_blank" rel="noopener">source code</a>).
     </p>
   </div>
@@ -316,6 +320,10 @@
     startEl.addEventListener("click", function (e) {
       if (e.target.closest("a")) return;
       begin();
+    });
+    startEl.addEventListener("keydown", function (e) {
+      if (e.target !== startEl) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); begin(); }
     });
   </script>
 </body>
